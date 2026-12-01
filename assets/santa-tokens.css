@@ -1,0 +1,119 @@
+/* santa — дизайн-система robota.ua · канон: Frontify, звірено 01.10.2026 */
+:root {
+  /* Бренд */
+  --rua-brand: #FF5252;
+
+  /* Red */
+  --rua-red-800:#870000; --rua-red-700:#BC0002; --rua-red-600:#D93A3B; --rua-red-550:#EC4142;
+  --rua-red-500:#FF5252; --rua-red-400:#FF9D9D; --rua-red-300:#FFD8D8; --rua-red-200:#FFE9E9; --rua-red-100:#FFF4F4;
+  /* Black */
+  --rua-black-800:#050506; --rua-black-700:#212527; --rua-black-600:#303A3E; --rua-black-500:#687E88;
+  --rua-black-400:#A3B2BA; --rua-black-300:#C8D1D6; --rua-black-200:#E0E7EB; --rua-black-100:#F2F5F8;
+  --rua-white:#FFFFFF;
+  /* Yellow (помаранчеві) */
+  --rua-yellow-800:#AA3300; --rua-yellow-700:#DD3500; --rua-yellow-600:#F57F17; --rua-yellow-500:#F9A825;
+  --rua-yellow-400:#FDD835; --rua-yellow-300:#FFE886; --rua-yellow-200:#FFF59D; --rua-yellow-100:#FFFDE7;
+  /* Green */
+  --rua-green-800:#00491E; --rua-green-700:#00702D; --rua-green-600:#00963D; --rua-green-500:#3BC372;
+  --rua-green-400:#88E5AE; --rua-green-300:#B3F6CE; --rua-green-200:#D5FFE6; --rua-green-100:#ECFFF4;
+  /* Blue */
+  --rua-blue-800:#001E5A; --rua-blue-700:#073797; --rua-blue-600:#154CBC; --rua-blue-500:#3366CC;
+  --rua-blue-400:#7AA2F2; --rua-blue-300:#B7CFFF; --rua-blue-200:#DCE8FF; --rua-blue-100:#E9F1FF;
+  /* Purple */
+  --rua-purple-800:#330061; --rua-purple-700:#4A1678; --rua-purple-600:#63338D; --rua-purple-500:#9B6EC3;
+  --rua-purple-400:#CCA4EF; --rua-purple-300:#E3C4FF; --rua-purple-200:#F2E3FF; --rua-purple-100:#F8EFFF;
+  /* Pink, Tear (бірюзові) */
+  --rua-pink-500:#FF32EA; --rua-pink-300:#FFC1F9; --rua-pink-200:#FFDAFB;
+  --rua-tear-500:#00AAC0; --rua-tear-300:#ADEEF5; --rua-tear-200:#D6FBFF;
+  /* Ілюстрації */
+  --rua-body:#FFE0C4;
+
+  /* Семантика */
+  --rua-text: var(--rua-black-700);
+  --rua-text-secondary: var(--rua-black-600);   /* дрібний вторинний текст, AA */
+  --rua-text-muted: var(--rua-black-500);       /* лише великий текст і нетекстове */
+  --rua-text-inverse: var(--rua-white);
+  --rua-bg: var(--rua-white);
+  --rua-bg-subtle: var(--rua-black-100);
+  --rua-border: var(--rua-black-200);
+  --rua-primary: var(--rua-red-500);
+  --rua-primary-hover: var(--rua-red-550);      /* [prod] */
+  --rua-primary-active: var(--rua-red-600);     /* [prod] */
+  --rua-danger: var(--rua-red-500);       --rua-danger-bg: var(--rua-red-100);
+  --rua-success: var(--rua-green-600);    --rua-success-bg: var(--rua-green-100);
+  --rua-attention: var(--rua-yellow-500); --rua-attention-bg: var(--rua-yellow-100);
+
+  /* Послуги */
+  --rua-service-professional: var(--rua-red-500);
+  --rua-service-business: var(--rua-green-500);
+  --rua-service-optimum: var(--rua-blue-500);
+  --rua-service-hot: var(--rua-yellow-500);
+  --rua-service-cvdb: var(--rua-black-500);     /* доступ до бази, анонімні публікації */
+  --rua-service-social: var(--rua-pink-500);
+  --rua-service-mailing: var(--rua-tear-500);
+
+  /* Графіки: перші три — канон, далі — розширення */
+  --rua-chart-1: var(--rua-red-500); --rua-chart-2: var(--rua-black-700); --rua-chart-3: var(--rua-yellow-500);
+  --rua-chart-4: var(--rua-blue-500); --rua-chart-5: var(--rua-green-500); --rua-chart-6: var(--rua-purple-500);
+  --rua-chart-7: var(--rua-tear-500);
+
+  /* Шрифт: канон — одна сімʼя з вагами; [prod]-сімʼї стоять першими в стеку */
+  --rua-font:          "Graphik", "Graphik Regular", Arial, sans-serif;
+  --rua-font-semibold: "Graphik", Arial, sans-serif;
+  --rua-font-bold:     "Graphik", "Graphik Bold", Arial, sans-serif;
+  --rua-weight-regular: 400; --rua-weight-semibold: 600; --rua-weight-bold: 700;
+
+  /* Заголовки в інтерфейсах — Bold 700 */
+  --rua-h0-size:40px; --rua-h0-lh:50px;
+  --rua-h1-size:32px; --rua-h1-lh:40px;
+  --rua-h2-size:24px; --rua-h2-lh:30px;
+  --rua-h3-size:20px; --rua-h3-lh:30px;
+  --rua-h4-size:16px; --rua-h4-lh:20px;
+  /* Заголовки в промо — Semibold 600, ті самі розміри, line-height 1.25 */
+  --rua-promo-lh: 1.25;
+
+  /* Стилі тексту — Regular 400 */
+  --rua-text-important-size:20px;  --rua-text-important-lh:30px;
+  --rua-text-large-size:18px;      --rua-text-large-lh:27px;
+  --rua-text-regular-size:16px;    --rua-text-regular-lh:20px;
+  --rua-text-secondary-size:14px;  --rua-text-secondary-lh:20px;
+  --rua-text-additional-size:12px; --rua-text-additional-lh:20px;
+  --rua-text-small-size:10px;      --rua-text-small-lh:10px;
+
+  /* Радіуси [prod] */
+  --rua-radius-sm:5px; --rua-radius-lg:20px; --rua-radius-pill:9999px;
+}
+
+/* Класи типографіки (канон Frontify) */
+.rua-h0,.rua-h1,.rua-h2,.rua-h3,.rua-h4 { font-family:var(--rua-font-bold); font-weight:var(--rua-weight-bold); color:var(--rua-text); }
+.rua-h0{font-size:var(--rua-h0-size);line-height:var(--rua-h0-lh)}
+.rua-h1{font-size:var(--rua-h1-size);line-height:var(--rua-h1-lh)}
+.rua-h2{font-size:var(--rua-h2-size);line-height:var(--rua-h2-lh)}
+.rua-h3{font-size:var(--rua-h3-size);line-height:var(--rua-h3-lh)}
+.rua-h4{font-size:var(--rua-h4-size);line-height:var(--rua-h4-lh)}
+.rua-promo-h0,.rua-promo-h1,.rua-promo-h2,.rua-promo-h3,.rua-promo-h4 { font-family:var(--rua-font-semibold); font-weight:var(--rua-weight-semibold); line-height:var(--rua-promo-lh); color:var(--rua-text); }
+.rua-promo-h0{font-size:40px} .rua-promo-h1{font-size:32px} .rua-promo-h2{font-size:24px} .rua-promo-h3{font-size:20px} .rua-promo-h4{font-size:16px}
+.rua-t-important,.rua-t-large,.rua-t-regular,.rua-t-secondary,.rua-t-additional,.rua-t-small { font-family:var(--rua-font); font-weight:var(--rua-weight-regular); color:var(--rua-text); }
+.rua-t-important{font-size:var(--rua-text-important-size);line-height:var(--rua-text-important-lh)}
+.rua-t-large{font-size:var(--rua-text-large-size);line-height:var(--rua-text-large-lh)}
+.rua-t-regular{font-size:var(--rua-text-regular-size);line-height:var(--rua-text-regular-lh)}
+.rua-t-secondary{font-size:var(--rua-text-secondary-size);line-height:var(--rua-text-secondary-lh)}
+.rua-t-additional{font-size:var(--rua-text-additional-size);line-height:var(--rua-text-additional-lh)}
+.rua-t-small{font-size:var(--rua-text-small-size);line-height:var(--rua-text-small-lh)}
+
+/* Базові компоненти [prod] — стартова точка; специфікації в Confluence */
+.rua-btn { font-family:var(--rua-font-bold); font-weight:var(--rua-weight-bold); font-size:16px; line-height:20px;
+  border-radius:var(--rua-radius-pill); padding:10px 20px; border:1px solid transparent; cursor:pointer; }
+.rua-btn--primary { background:var(--rua-primary); color:var(--rua-text-inverse); }
+.rua-btn--primary:hover { background:var(--rua-primary-hover); }
+.rua-btn--primary:active { background:var(--rua-primary-active); }
+.rua-btn--secondary { background:transparent; color:var(--rua-primary); border-color:var(--rua-primary); }
+.rua-btn--lg { padding:20px 40px; }
+.rua-btn[disabled] { background:var(--rua-black-200); color:var(--rua-black-400); border-color:transparent; cursor:not-allowed; }
+.rua-card { background:var(--rua-white); border-radius:var(--rua-radius-sm); border:1px solid var(--rua-border); }
+.rua-card-list { background:var(--rua-bg-subtle); }   /* картки — на сірому фоні (§7) */
+.rua-input { font-family:var(--rua-font); font-size:16px; line-height:20px; border:1px solid var(--rua-border);
+  border-radius:var(--rua-radius-sm); padding:10px 16px; color:var(--rua-text); }
+.rua-input::placeholder { color:var(--rua-black-400); }
+.rua-input[aria-invalid="true"] { border-color:var(--rua-danger); }
+.rua-icon { width:20px; height:20px; color:currentColor; fill:none; stroke:currentColor; }  /* §5 */

@@ -1,0 +1,190 @@
+/* santa — дизайн-система robota.ua
+ * Джерело: https://company-234550.frontify.com/d/v1PJ3RUcoxcC/guidelines
+ * Кольори — канон із Frontify. Типографіка, радіуси й розміри позначені як [prod]
+ * взяті зі спостережень у продакшені robota.ua, бо у Frontify їх немає.
+ */
+
+:root {
+  /* ── Бренд ───────────────────────────────────────── */
+  --rua-brand: #FF5252;              /* Red-500 */
+
+  /* ── Червоні ─────────────────────────────────────── */
+  --rua-red-800: #870000;
+  --rua-red-700: #BC0002;
+  --rua-red-600: #D93A3B;
+  --rua-red-550: #EC4142;
+  --rua-red-500: #FF5252;
+  --rua-red-400: #FF9D9D;
+  --rua-red-300: #FFD8D8;
+  --rua-red-200: #FFE9E9;
+  --rua-red-100: #FFF4F4;
+
+  /* ── Сірі ────────────────────────────────────────── */
+  --rua-black-800: #050506;
+  --rua-black-700: #212527;
+  --rua-black-600: #303A3E;
+  --rua-black-500: #687E88;
+  --rua-black-400: #A3B2BA;
+  --rua-black-300: #C8D1D6;
+  --rua-black-200: #E0E7EB;
+  --rua-black-100: #F2F5F8;
+  --rua-white: #FFFFFF;
+
+  /* ── Помаранчеві (Yellow) ────────────────────────── */
+  --rua-yellow-800: #AA3300;
+  --rua-yellow-700: #DD3500;
+  --rua-yellow-600: #F57F17;
+  --rua-yellow-500: #F9A825;
+  --rua-yellow-400: #FDD835;
+  --rua-yellow-300: #FFE886;
+  --rua-yellow-200: #FFF59D;
+  --rua-yellow-100: #FFFDE7;
+
+  /* ── Зелені ──────────────────────────────────────── */
+  --rua-green-800: #00491E;
+  --rua-green-700: #00702D;
+  --rua-green-600: #00963D;
+  --rua-green-500: #3BC372;
+  --rua-green-400: #88E5AE;
+  --rua-green-300: #B3F6CE;
+  --rua-green-200: #D5FFE6;
+  --rua-green-100: #ECFFF4;
+
+  /* ── Сині ────────────────────────────────────────── */
+  --rua-blue-800: #001E5A;
+  --rua-blue-700: #073797;
+  --rua-blue-600: #154CBC;
+  --rua-blue-500: #3366CC;
+  --rua-blue-400: #7AA2F2;
+  --rua-blue-300: #B7CFFF;
+  --rua-blue-200: #DCE8FF;
+  --rua-blue-100: #E9F1FF;
+
+  /* ── Фіолетові ───────────────────────────────────── */
+  --rua-purple-800: #330061;
+  --rua-purple-700: #4A1678;
+  --rua-purple-600: #63338D;
+  --rua-purple-500: #9B6EC3;
+  --rua-purple-400: #CCA4EF;
+  --rua-purple-300: #E3C4FF;
+  --rua-purple-200: #F2E3FF;
+  --rua-purple-100: #F8EFFF;
+
+  /* ── Рожеві ──────────────────────────────────────── */
+  --rua-pink-500: #FF32EA;
+  --rua-pink-300: #FFC1F9;
+  --rua-pink-200: #FFDAFB;
+
+  /* ── Бірюзові (Tear) ─────────────────────────────── */
+  --rua-tear-500: #00AAC0;
+  --rua-tear-300: #ADEEF5;
+  --rua-tear-200: #D6FBFF;
+
+  /* ── Ілюстрації ──────────────────────────────────── */
+  --rua-body: #FFE0C4;               /* шкіра людей */
+
+  /* ── Семантика ───────────────────────────────────── */
+  --rua-text: var(--rua-black-700);
+  --rua-text-muted: var(--rua-black-500);
+  --rua-text-inverse: var(--rua-white);
+  --rua-bg: var(--rua-white);
+  --rua-bg-subtle: var(--rua-black-100);
+  --rua-border: var(--rua-black-200);
+
+  --rua-primary: var(--rua-red-500);
+  --rua-primary-hover: var(--rua-red-550);
+  --rua-primary-active: var(--rua-red-600);
+
+  --rua-danger: var(--rua-red-500);
+  --rua-danger-bg: var(--rua-red-100);
+  --rua-success: var(--rua-green-600);
+  --rua-success-bg: var(--rua-green-100);
+  --rua-attention: var(--rua-yellow-500);
+  --rua-attention-bg: var(--rua-yellow-100);
+
+  /* ── Кольори послуг ──────────────────────────────── */
+  --rua-service-professional: var(--rua-red-500);
+  --rua-service-business: var(--rua-green-500);
+  --rua-service-optimum: var(--rua-blue-500);
+  --rua-service-hot: var(--rua-yellow-500);
+  --rua-service-cvdb: var(--rua-black-500);
+  --rua-service-social: var(--rua-pink-500);
+  --rua-service-mailing: var(--rua-tear-500);
+
+  /* ── Типографіка ─────────────────────────────────── */
+  --rua-font: "Graphik Regular", Graphik, Arial, sans-serif;
+  --rua-font-bold: "Graphik Bold", Graphik, Arial, sans-serif;
+
+  /* [prod] шкала спостережена на robota.ua. Це px у вебі — не плутати з pt на слайді:
+     у презентації діє окрема шкала з мінімумом 12pt, див. presentation у santa-tokens.json. */
+  --rua-text-3xl: 32px;  --rua-lh-3xl: 40px;
+  --rua-text-xl:  20px;  --rua-lh-xl:  30px;
+  --rua-text-md:  16px;  --rua-lh-md:  20px;   /* body */
+  --rua-text-sm:  14px;  --rua-lh-sm:  20px;
+  --rua-text-xs:  12px;  --rua-lh-xs:  20px;
+  --rua-text-2xs: 10px;  --rua-lh-2xs: 10px;
+
+  /* ── Радіуси [prod] ──────────────────────────────── */
+  --rua-radius-sm: 5px;      /* картки, поля, дрібні контейнери */
+  --rua-radius-lg: 20px;     /* модалки, дропдауни, великі контейнери */
+  --rua-radius-pill: 9999px; /* кнопки */
+}
+
+/* Базові компоненти — стартова точка, не канон.
+   Специфікації компонентів живуть у Confluence; звіряй перед продом. */
+
+.rua-btn {
+  font-family: var(--rua-font-bold);
+  font-size: var(--rua-text-md);
+  line-height: var(--rua-lh-md);
+  border-radius: var(--rua-radius-pill);
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.rua-btn--primary {
+  background: var(--rua-primary);
+  color: var(--rua-text-inverse);
+}
+.rua-btn--primary:hover  { background: var(--rua-primary-hover); }
+.rua-btn--primary:active { background: var(--rua-primary-active); }
+
+.rua-btn--secondary {
+  background: transparent;
+  color: var(--rua-primary);
+  border-color: var(--rua-primary);
+}
+
+.rua-btn--lg { padding: 20px 40px; }
+
+.rua-btn[disabled] {
+  background: var(--rua-black-200);
+  color: var(--rua-black-400);
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+.rua-card {
+  background: var(--rua-white);
+  border-radius: var(--rua-radius-sm);
+  border: 1px solid var(--rua-border);
+}
+
+/* Список карток стоїть на сірому фоні — правило з розділу «Фони» */
+.rua-card-list { background: var(--rua-bg-subtle); }
+
+.rua-input {
+  font-family: var(--rua-font);
+  font-size: var(--rua-text-md);
+  line-height: var(--rua-lh-md);
+  border: 1px solid var(--rua-border);
+  border-radius: var(--rua-radius-sm);
+  padding: 10px 16px;
+  color: var(--rua-text);
+}
+.rua-input::placeholder { color: var(--rua-black-400); }
+.rua-input[aria-invalid="true"] { border-color: var(--rua-danger); }
+
+/* Іконка 20×20 наслідує колір тексту — правило з розділу «Іконки» */
+.rua-icon { width: 20px; height: 20px; color: currentColor; fill: none; stroke: currentColor; }

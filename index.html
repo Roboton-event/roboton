@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>roboton — тестові UI-елементи</title>
+  <link rel="stylesheet" href="assets/santa-tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--rua-bg); color: var(--rua-text); font-family: var(--rua-font); }
+    /* Відступи й сітка — припущення: у Frontify їх немає (§12) */
+    header { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--rua-border); }
+    header img { width: 40px; height: 40px; }
+    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+    section { margin-top: 40px; }
+    h1, h2 { margin: 0 0 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .field { display: flex; flex-direction: column; gap: 6px; max-width: 360px; margin-bottom: 16px; }
+    .field .rua-input { width: 100%; }
+    .hint { color: var(--rua-text-secondary); }
+    .error { color: var(--rua-red-700); }
+    .check { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .check input { accent-color: var(--rua-primary); width: 20px; height: 20px; }
+    .alert { padding: 12px 16px; border-radius: var(--rua-radius-sm); margin-bottom: 12px; }
+    .alert--danger { background: var(--rua-danger-bg); border-left: 4px solid var(--rua-danger); }
+    .alert--success { background: var(--rua-success-bg); border-left: 4px solid var(--rua-success); }
+    .alert--attention { background: var(--rua-attention-bg); border-left: 4px solid var(--rua-attention); }
+    .rua-card-list { padding: 16px; border-radius: var(--rua-radius-lg); display: grid; gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .rua-card { padding: 20px; }
+    .rua-card p { margin: 8px 0 16px; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: var(--rua-radius-pill);
+      font-size: var(--rua-text-additional-size); line-height: 12px; font-weight: var(--rua-weight-bold); }
+    .badge--hot { background: var(--rua-yellow-100); color: var(--rua-yellow-800); }
+    .badge--business { background: var(--rua-green-100); color: var(--rua-green-700); }
+    .badge--optimum { background: var(--rua-blue-100); color: var(--rua-blue-700); }
+    .swatch { width: 80px; }
+    .swatch div { height: 48px; border-radius: var(--rua-radius-sm); border: 1px solid var(--rua-border); }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="assets/logo-mark.png" alt="robota.ua">
+    <span class="rua-h4">roboton</span>
+  </header>
+
+  <main>
+    <h1 class="rua-h1">Тестові UI-елементи</h1>
+    <p class="rua-t-large">Сторінка для перевірки компонентів за дизайн-системою santa.</p>
+
+    <section>
+      <h2 class="rua-h2">Кнопки</h2>
+      <div class="row">
+        <button class="rua-btn rua-btn--primary">Відгукнутися</button>
+        <button class="rua-btn rua-btn--secondary">Зберегти</button>
+        <button class="rua-btn rua-btn--primary rua-btn--lg">Розмістити вакансію</button>
+        <button class="rua-btn rua-btn--primary" disabled>Недоступно</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="rua-h2">Поля форми</h2>
+      <label class="field">
+        <span class="rua-t-regular">Посада</span>
+        <input class="rua-input" placeholder="Наприклад, бухгалтер">
+      </label>
+      <label class="field">
+        <span class="rua-t-regular">Телефон</span>
+        <input class="rua-input" value="+380 67 123" aria-invalid="true">
+        <span class="rua-t-secondary error">Введіть номер повністю: +380 67 123 45 67.</span>
+      </label>
+      <label class="field">
+        <span class="rua-t-regular">Місто</span>
+        <select class="rua-input">
+          <option>Київ</option><option>Львів</option><option>Одеса</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" checked><span class="rua-t-regular">Тільки віддалена робота</span></label>
+      <label class="check"><input type="checkbox"><span class="rua-t-regular">Без досвіду</span></label>
+    </section>
+
+    <section>
+      <h2 class="rua-h2">Повідомлення</h2>
+      <div class="alert alert--danger rua-t-regular">Не вдалося зберегти резюме. Спробуйте ще раз.</div>
+      <div class="alert alert--success rua-t-regular">Резюме опубліковано.</div>
+      <div class="alert alert--attention rua-t-regular">Вакансія закриється через 3 дні.</div>
+    </section>
+
+    <section>
+      <h2 class="rua-h2">Картки вакансій</h2>
+      <div class="rua-card-list">
+        <article class="rua-card">
+          <span class="badge badge--hot">Гаряча</span>
+          <h3 class="rua-h3">Frontend-розробник</h3>
+          <p class="rua-t-secondary hint">Київ · 60 000 грн</p>
+          <button class="rua-btn rua-btn--primary">Відгукнутися</button>
+        </article>
+        <article class="rua-card">
+          <span class="badge badge--business">Business</span>
+          <h3 class="rua-h3">Менеджер з продажу</h3>
+          <p class="rua-t-secondary hint">Львів · 35 000 грн</p>
+          <button class="rua-btn rua-btn--secondary">Зберегти</button>
+        </article>
+        <article class="rua-card">
+          <span class="badge badge--optimum">Optimum</span>
+          <h3 class="rua-h3">Бухгалтер</h3>
+          <p class="rua-t-secondary hint">Віддалено · 28 000 грн</p>
+          <button class="rua-btn rua-btn--secondary">Зберегти</button>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="rua-h2">Типографіка</h2>
+      <div class="rua-h0">Header 0 — 40/50</div>
+      <div class="rua-h1">Header 1 — 32/40</div>
+      <div class="rua-h2">Header 2 — 24/30</div>
+      <div class="rua-h3">Header 3 — 20/30</div>
+      <div class="rua-h4">Header 4 — 16/20</div>
+      <p class="rua-t-important">Important — 20/30</p>
+      <p class="rua-t-regular">Regular — 16/20</p>
+      <p class="rua-t-secondary">Secondary — 14/20</p>
+      <p class="rua-t-additional">Additional — 12/20</p>
+    </section>
+
+    <section>
+      <h2 class="rua-h2">Кольори</h2>
+      <div class="row">
+        <div class="swatch"><div style="background:var(--rua-red-500)"></div><span class="rua-t-additional">Red-500</span></div>
+        <div class="swatch"><div style="background:var(--rua-black-700)"></div><span class="rua-t-additional">Black-700</span></div>
+        <div class="swatch"><div style="background:var(--rua-black-100)"></div><span class="rua-t-additional">Black-100</span></div>
+        <div class="swatch"><div style="background:var(--rua-yellow-500)"></div><span class="rua-t-additional">Yellow-500</span></div>
+        <div class="swatch"><div style="background:var(--rua-green-500)"></div><span class="rua-t-additional">Green-500</span></div>
+        <div class="swatch"><div style="background:var(--rua-blue-500)"></div><span class="rua-t-additional">Blue-500</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,201 @@
+{
+  "$comment": "santa — дизайн-система robota.ua. Кольори — канон із Frontify (https://company-234550.frontify.com/d/v1PJ3RUcoxcC/guidelines). Типографіка й радіуси позначені prod:true — спостережені на robota.ua, у Frontify їх немає.",
+  "color": {
+    "brand": "#FF5252",
+    "red": {
+      "800": "#870000",
+      "700": "#BC0002",
+      "600": "#D93A3B",
+      "550": "#EC4142",
+      "500": "#FF5252",
+      "400": "#FF9D9D",
+      "300": "#FFD8D8",
+      "200": "#FFE9E9",
+      "100": "#FFF4F4"
+    },
+    "black": {
+      "800": "#050506",
+      "700": "#212527",
+      "600": "#303A3E",
+      "500": "#687E88",
+      "400": "#A3B2BA",
+      "300": "#C8D1D6",
+      "200": "#E0E7EB",
+      "100": "#F2F5F8"
+    },
+    "white": "#FFFFFF",
+    "yellow": {
+      "800": "#AA3300",
+      "700": "#DD3500",
+      "600": "#F57F17",
+      "500": "#F9A825",
+      "400": "#FDD835",
+      "300": "#FFE886",
+      "200": "#FFF59D",
+      "100": "#FFFDE7"
+    },
+    "green": {
+      "800": "#00491E",
+      "700": "#00702D",
+      "600": "#00963D",
+      "500": "#3BC372",
+      "400": "#88E5AE",
+      "300": "#B3F6CE",
+      "200": "#D5FFE6",
+      "100": "#ECFFF4"
+    },
+    "blue": {
+      "800": "#001E5A",
+      "700": "#073797",
+      "600": "#154CBC",
+      "500": "#3366CC",
+      "400": "#7AA2F2",
+      "300": "#B7CFFF",
+      "200": "#DCE8FF",
+      "100": "#E9F1FF"
+    },
+    "purple": {
+      "800": "#330061",
+      "700": "#4A1678",
+      "600": "#63338D",
+      "500": "#9B6EC3",
+      "400": "#CCA4EF",
+      "300": "#E3C4FF",
+      "200": "#F2E3FF",
+      "100": "#F8EFFF"
+    },
+    "pink": {
+      "500": "#FF32EA",
+      "300": "#FFC1F9",
+      "200": "#FFDAFB"
+    },
+    "tear": {
+      "500": "#00AAC0",
+      "300": "#ADEEF5",
+      "200": "#D6FBFF"
+    },
+    "body": "#FFE0C4"
+  },
+  "semantic": {
+    "text": "black.700",
+    "textMuted": "black.500",
+    "bg": "white",
+    "bgSubtle": "black.100",
+    "border": "black.200",
+    "primary": "red.500",
+    "danger": "red.500",
+    "success": "green.600",
+    "attention": "yellow.500"
+  },
+  "service": {
+    "professional": "red.500",
+    "business": "green.500",
+    "optimum": "blue.500",
+    "hotVacancy": "yellow.500",
+    "cvBaseAccess": "black.500",
+    "anonymousPublication": "black.500",
+    "socialPromotion": "pink.500",
+    "targetMailing": "tear.500"
+  },
+  "typography": {
+    "$comment": "Веб-шкала robota.ua. Одиниці — px. На слайдах діє інша шкала, у pt — див. \"presentation\".",
+    "prod": true,
+    "unit": "px",
+    "fontFamily": {
+      "regular": "Graphik Regular",
+      "bold": "Graphik Bold",
+      "fallback": "Arial"
+    },
+    "scale": {
+      "3xl": {
+        "size": 32,
+        "lineHeight": 40
+      },
+      "xl": {
+        "size": 20,
+        "lineHeight": 30
+      },
+      "md": {
+        "size": 16,
+        "lineHeight": 20
+      },
+      "sm": {
+        "size": 14,
+        "lineHeight": 20
+      },
+      "xs": {
+        "size": 12,
+        "lineHeight": 20
+      },
+      "2xs": {
+        "size": 10,
+        "lineHeight": 10
+      }
+    }
+  },
+  "presentation": {
+    "$comment": "Презентації robota.ua. Одиниці — pt, не px веб-шкали з \"typography\". Поріг 12pt — рішення команди, зафіксоване тут і втілене в тулкіті скіла pillar-status-deck; у Frontify такого правила немає. Причина: 7,5pt не читається ні з екрана, ні на шерінгу презентації на мітингу. Наслідок — менше тексту, а не дрібніший шрифт: нижче minSize не опускаємось ніколи, замість цього скорочуємо текст. Бюджети знаків, ліміти карток і категорій графіків залежать від геометрії конкретного шаблону — вони живуть у pillar-status-deck (reference/deck-guide.md §3), не тут.",
+    "teamDecision": true,
+    "unit": "pt",
+    "font": "Arial",
+    "minSize": 12,
+    "scale": [
+      12,
+      13.5,
+      15,
+      16,
+      17,
+      20,
+      23,
+      27.5,
+      36
+    ],
+    "role": {
+      "label": 12,
+      "cardLabel": 12,
+      "eyebrow": 12,
+      "bodySm": 12,
+      "chart": 12,
+      "body": 13.5,
+      "kicker": 13.5,
+      "bodyLg": 15,
+      "lead": 16,
+      "conclusion": 16,
+      "cardTitleSm": 17,
+      "cardTitle": 20,
+      "statM": 20,
+      "titleSm": 20,
+      "title": 23,
+      "statL": 27.5,
+      "statXl": 36
+    },
+    "scaleExceptions": {
+      "$comment": "Два іменовані кеглі поза шкалою: цифра-герой на всю колонку і декоративна лапка « (це гліф, а не текст). Проміжних значень немає — автопідбір ходить сходинками шкали.",
+      "statHero": 52,
+      "quoteMark": 30
+    }
+  },
+  "radius": {
+    "prod": true,
+    "sm": 5,
+    "lg": 20,
+    "pill": 9999
+  },
+  "chart": {
+    "$comment": "Правило з розділу «Презентації»: основні кольори графіків",
+    "primary": [
+      "#FF5252",
+      "#212527",
+      "#F9A825"
+    ],
+    "extended": [
+      "#FF5252",
+      "#212527",
+      "#F9A825",
+      "#3366CC",
+      "#3BC372",
+      "#9B6EC3",
+      "#00AAC0"
+    ]
+  }
+}
