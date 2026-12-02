@@ -60,7 +60,8 @@
     /* Горизонтальні смуги з підписами */
     .hbars { display: grid; gap: 12px; }
     .hb { display: grid; grid-template-columns: minmax(120px, 200px) 1fr 96px; gap: 12px; align-items: center; }
-    .hb .track { height: 12px; }
+    .hbars.pct .hb { grid-template-columns: 140px minmax(0, 1fr) 40px; }
+    .hb .track { height: 12px; min-width: 0; }
     .hb .fill { height: 100%; background: var(--rua-chart-1); border-radius: 0 4px 4px 0; min-width: 2px; }
     .hb .val { text-align: right; white-space: nowrap; }
     .hb .val b { font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); }
@@ -81,7 +82,7 @@
       .layout { flex-direction: column; }
       .side { width: 100%; border-right: 0; border-bottom: 1px solid var(--rua-border); }
       .content { padding: 20px 16px; }
-      .hb { grid-template-columns: 1fr 72px; }
+      .hb, .hbars.pct .hb { grid-template-columns: minmax(0, 1fr) 72px; }
       .hb .label { grid-column: 1 / -1; }
     }
   </style>
@@ -229,20 +230,25 @@
     daily.forEach((v, i) => {
       const day = i < 28 ? (i + 3) + ' ' + months[0] : (i - 27) + ' ' + months[1];
       const c = document.createElement('div'); c.className = 'c';
-      c.innerHTML = `<i style="height:${v / max * 100}%"></i>`;
+      const bar = document.createElement('i');
+      bar.style.height = (v / max * 100) + '%';   // через CSSOM: inline-атрибути style може блокувати CSP
+      c.appendChild(bar);
       bindTip(c, `${day}: ${fmt(v)} переглядів`);
       cols.appendChild(c);
     });
 
     function hbars(id, rows, { total, unit } = {}) {
       const el = document.getElementById(id), top = Math.max(...rows.map(r => r[1]));
+      if (unit === '%') el.classList.add('pct');
       rows.forEach(([label, v]) => {
         const share = total ? Math.round(v / total * 100) : v;
         const val = unit === '%' ? `<b>${v}%</b>` : `<b>${fmt(v)}</b> · ${share}%`;
         const row = document.createElement('div'); row.className = 'hb';
         row.innerHTML = `<span class="label rua-t-secondary">${label}</span>
-          <div class="track"><div class="fill" style="width:${v / top * 100}%"></div></div>
+          <div class="track"><div class="fill"></div></div>
           <span class="val rua-t-secondary">${val}</span>`;
+        // Найбільше значення в блоці — повна ширина, решта пропорційно
+        row.querySelector('.fill').style.width = (v / top * 100) + '%';
         bindTip(row, unit === '%' ? `${label}: ${v}% шукачів` : `${label}: ${fmt(v)} (${share}% шукачів)`);
         el.appendChild(row);
       });
@@ -266,7 +272,10 @@
     gender.forEach(([label, v, color]) => {
       const seg = document.createElement('i'); seg.style.cssText = `width:${v}%;background:${color}`;
       bindTip(seg, `${label}: ${v}%`); st.appendChild(seg);
-      lg.insertAdjacentHTML('beforeend', `<li><span class="sw" style="background:${color}"></span>${label}<b>${v}%</b></li>`);
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="sw"></span>${label}<b>${v}%</b>`;
+      li.querySelector('.sw').style.background = color;
+      lg.appendChild(li);
     });
   </script>
 </body>
