@@ -40,50 +40,125 @@
     .block { margin-bottom: 32px; }
 
     /* Картки на сірому фоні (§7); відступи — припущення */
-    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    .tile, .card { background: var(--rua-bg); border: 1px solid var(--rua-border); border-radius: var(--rua-radius-sm); padding: 20px; }
-    .tile { display: flex; flex-direction: column; gap: 4px; }
-    .tile .rua-h1 { white-space: nowrap; }
-    .delta { color: var(--rua-green-700); }
+    .card { background: var(--rua-bg); border: 1px solid var(--rua-border); border-radius: var(--rua-radius-sm); padding: 20px; }
     .content { background: var(--rua-bg-subtle); max-width: none; }
     .content > * { max-width: 960px; }
-    .note { margin: 0 0 16px; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
 
-    /* Стовпчики за днями: один ряд, Red-500 (--rua-chart-1) */
-    .cols { display: flex; align-items: flex-end; gap: 2px; height: 160px; border-bottom: 1px solid var(--rua-border); }
-    .cols .c { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; }
-    .cols .c i { display: block; width: 100%; background: var(--rua-chart-1); border-radius: 4px 4px 0 0; }
-    .cols .c:hover i { background: var(--rua-red-600); }
-    .axis { display: flex; justify-content: space-between; color: var(--rua-text-secondary); margin-top: 4px; }
+    /* Таби — [prod]-подібні: підкреслення Red-500 під активним; розміри — припущення */
+    .tabs { display: flex; gap: 32px; border-bottom: 1px solid var(--rua-border); margin-bottom: 24px; flex-wrap: wrap; column-gap: 32px; row-gap: 0; }
+    .tab { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 12px 0;
+      font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); font-size: 16px; line-height: 20px;
+      color: var(--rua-text-secondary); cursor: pointer; white-space: nowrap; }
+    .tab:hover { color: var(--rua-text); }
+    .tab[aria-selected="true"] { color: var(--rua-text); border-bottom-color: var(--rua-primary); }
+    .tab:focus-visible { outline: 2px solid var(--rua-primary); outline-offset: 2px; }
 
-    /* Горизонтальні смуги з підписами */
-    .hbars { display: grid; gap: 12px; }
-    .hb { display: grid; grid-template-columns: minmax(120px, 200px) 1fr 96px; gap: 12px; align-items: center; }
-    .hbars.pct .hb { grid-template-columns: 140px minmax(0, 1fr) 40px; }
-    .hb .track { height: 12px; min-width: 0; }
-    .hb .fill { height: 100%; background: var(--rua-chart-1); border-radius: 0 4px 4px 0; min-width: 2px; }
-    .hb .val { text-align: right; white-space: nowrap; }
-    .hb .val b { font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); }
+    .score { margin-bottom: 24px; }
+    .score-head { display: flex; gap: 16px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; margin-bottom: 16px; }
+    .score-head p { margin: 4px 0 0; max-width: 480px; }
+    .score-head h2 { margin: 0; }
+    .meter { height: 8px; background: var(--rua-black-200); border-radius: var(--rua-radius-pill); overflow: hidden; }
+    .meter i { display: block; height: 100%; background: var(--rua-primary); border-radius: var(--rua-radius-pill); }
+    .content .group-h { margin: 32px 0 12px; }
 
-    .stack { display: flex; gap: 2px; height: 24px; margin: 8px 0 16px; }
-    .stack i { display: block; height: 100%; }
-    .stack i:first-child { border-radius: 4px 0 0 4px; }
-    .stack i:last-child { border-radius: 0 4px 4px 0; }
-    .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-    .legend li { display: flex; align-items: center; gap: 8px; }
-    .legend .sw { width: 12px; height: 12px; border-radius: 2px; }
-    .legend b { margin-left: auto; font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); color: var(--rua-text); }
+    .recs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .rec { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: center;
+      background: var(--rua-bg); border: 1px solid var(--rua-border); border-radius: var(--rua-radius-sm); padding: 16px 20px; }
+    .rec .ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; }
+    .rec h3 { margin: 0 0 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .rec p { margin: 0; }
+    .st { padding: 2px 8px; border-radius: var(--rua-radius-pill); font-family: var(--rua-font);
+      font-weight: var(--rua-weight-regular); font-size: var(--rua-text-additional-size); line-height: 16px; }
+    .st--empty { background: var(--rua-red-100); color: var(--rua-red-700); }
+    .st--weak { background: var(--rua-yellow-100); color: var(--rua-yellow-800); }
+    .st--done { background: var(--rua-green-100); color: var(--rua-green-700); }
+    .ico--empty { background: var(--rua-red-100); color: var(--rua-red-700); }
+    .ico--weak { background: var(--rua-yellow-100); color: var(--rua-yellow-800); }
+    .ico--done { background: var(--rua-green-100); color: var(--rua-green-700); }
+    .recs.done .rec { padding: 12px 20px; }
+    .recs.done .rec p { display: none; }
 
-    .tip { position: fixed; pointer-events: none; background: var(--rua-black-700); color: var(--rua-text-inverse);
-      padding: 6px 10px; border-radius: var(--rua-radius-sm); white-space: nowrap; z-index: 10; }
+    /* Макет покращеної сторінки */
+    .cp { background: var(--rua-bg); border: 1px solid var(--rua-border); border-radius: var(--rua-radius-lg); overflow: hidden; }
+    /* Фото: «Wheat field sunset (Unsplash)», Wikimedia Commons, CC0.
+       Затемнення під білим текстом — правило фонових фото (§8) */
+    .cp-cover { position: relative; padding: 72px 32px; background: var(--rua-black-700) url("assets/cover-wheat.jpg") center 40% / cover no-repeat; }
+    .cp-cover::before { content: ""; position: absolute; inset: 0; background: var(--rua-black-800); opacity: .45; }
+    .cp-cover p, .cp-cover .mark { position: relative; }
+    .cp-cover .mark { position: absolute; }
+    .cp-cover p { margin: 0; color: var(--rua-text-inverse); }
+    .cp-body { padding: 0 32px 32px; }
+    .cp-head { display: flex; gap: 20px; align-items: flex-end; margin-top: -40px; margin-bottom: 8px; position: relative; }
+    .cp-head > div:last-child { padding-top: 48px; }
+    .cp-head h2 { margin: 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .cp-head p { margin: 4px 0 0; }
+    .cp-logo { width: 96px; height: 96px; flex-shrink: 0; border-radius: var(--rua-radius-lg); background: var(--rua-bg);
+      border: 1px solid var(--rua-border); display: grid; place-items: center;
+      font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); font-size: 48px; color: var(--rua-primary); }
+    .verified { background: var(--rua-green-100); color: var(--rua-green-700); padding: 2px 8px; border-radius: var(--rua-radius-pill); }
+    .link { color: var(--rua-red-700); }
+    .cp-block { position: relative; margin-top: 16px; padding: 20px; border-radius: var(--rua-radius-sm); border: 1px solid transparent; }
+    .cp-block h3 { margin: 0 0 12px; }
+    .cp-block p { margin: 0 0 8px; }
+    .is-new { border: 1px dashed var(--rua-green-600); }
+    .is-upd { border: 1px dashed var(--rua-yellow-600); }
+    .cp-cover.is-new { border: 0; }
+    .cp-cover .mark { z-index: 1; }
+    .mark { position: absolute; top: 12px; right: 12px; padding: 2px 8px; border-radius: var(--rua-radius-pill);
+      font-size: var(--rua-text-additional-size); line-height: 16px; background: var(--rua-green-700); color: var(--rua-text-inverse); }
+    .is-upd .mark { background: var(--rua-yellow-800); }
+    .cp-block.is-new h3, .cp-block.is-upd h3 { padding-right: 88px; }
+    .benefits, .awards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .benefits { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+    .benefits li, .awards li { display: flex; gap: 12px; align-items: flex-start; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+    .ph { aspect-ratio: 4 / 3; border-radius: var(--rua-radius-sm); background: var(--rua-black-200); color: var(--rua-text-secondary);
+      display: grid; place-items: end start; padding: 8px; font-size: var(--rua-text-additional-size); line-height: 16px; }
+    .vacs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+    .vac { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--rua-border); border-radius: var(--rua-radius-sm); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+    .rec .picked { margin-top: 4px; color: var(--rua-green-700); }
+
+    /* Модальне вікно — радіус 20px [prod]; ширина й відступи — припущення */
+    .modal { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); border: 0; padding: 32px;
+      border-radius: var(--rua-radius-lg); background: var(--rua-bg); color: var(--rua-text); font-family: var(--rua-font); }
+    .modal::backdrop { background: color-mix(in srgb, var(--rua-black-800) 50%, transparent); }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .modal-head h2 { margin: 0; }
+    .modal p { margin: 8px 0 20px; }
+    .modal-x { background: none; border: 0; padding: 4px; margin: -4px -4px 0 0; cursor: pointer; color: var(--rua-text); border-radius: var(--rua-radius-sm); }
+    .modal-x:hover { background: var(--rua-bg-subtle); }
+    .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px 16px; margin-bottom: 20px; }
+    .check { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+    .check input { accent-color: var(--rua-primary); width: 20px; height: 20px; margin: 0; flex-shrink: 0; }
+    .field-m { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field-m .rua-input { width: 100%; }
+    textarea.rua-input { resize: vertical; }
+    .form-error { color: var(--rua-red-700); margin: -4px 0 16px !important; }
+    .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+
 
     @media (max-width: 720px) {
       .layout { flex-direction: column; }
       .side { width: 100%; border-right: 0; border-bottom: 1px solid var(--rua-border); }
       .content { padding: 20px 16px; }
-      .hb, .hbars.pct .hb { grid-template-columns: minmax(0, 1fr) 72px; }
-      .hb .label { grid-column: 1 / -1; }
+    }
+
+    /* Шапка сторінки компанії залежить від ширини самого макета, а не вікна:
+       при 720–900px меню ще стоїть поруч, і макет уже вузький */
+    .recs { container-type: inline-size; }
+    @container (max-width: 600px) {
+      .rec { grid-template-columns: 40px minmax(0, 1fr); align-items: start; }
+      .rec .rua-btn { grid-column: 2; justify-self: start; }
+    }
+    .cp { container-type: inline-size; }
+    @container (max-width: 600px) {
+      .cp-cover { padding: 32px 16px 56px; }
+      .cp-body { padding: 0 16px 16px; }
+      .cp-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .cp-head > div:last-child { padding-top: 0; }
+      .cp-logo { width: 72px; height: 72px; font-size: 36px; }
     }
   </style>
 </head>
@@ -146,137 +221,310 @@
           <span class="label-wrap">Шаблони <span class="badge">Нове</span></span>
           <svg class="rua-icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </a></li>
-        <li><a class="item rua-t-regular" href="#" aria-current="page">
-          <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>
-          <span class="label">Статистика переглядів</span>
+        <li><a class="item rua-t-regular" href="#improve" aria-current="page">
+          <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 10-10M12 8l4 4"/><path d="M17 3v4M15 5h4M20 10v3M18.5 11.5h3M8 3v3M6.5 4.5h3"/></svg>
+          <span class="label">Покращення сторінки</span>
           <svg class="rua-icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </a></li>
       </ul>
     </nav>
 
     <main class="content">
-      <h1 class="rua-h1">Статистика переглядів</h1>
-      <p class="rua-t-secondary sub">Сторінка компанії · 3 листопада — 2 грудня · демонстраційні дані</p>
 
-      <section class="block" aria-labelledby="views-h">
-        <h2 class="rua-h3" id="views-h">Перегляди сторінки компанії</h2>
-        <div class="tiles">
-          <div class="tile">
-            <span class="rua-t-secondary">Усього переглядів</span>
-            <span class="rua-h1">12 480</span>
-            <span class="rua-t-secondary delta">↑ 18% порівняно з попередніми 30 днями</span>
-          </div>
-          <div class="tile">
-            <span class="rua-t-secondary">Унікальні шукачі</span>
-            <span class="rua-h1">8 215</span>
-            <span class="rua-t-secondary delta">↑ 12% порівняно з попередніми 30 днями</span>
-          </div>
-          <div class="tile">
-            <span class="rua-t-secondary">Середній час на сторінці</span>
-            <span class="rua-h1">1 хв 40 с</span>
-            <span class="rua-t-secondary muted">Без змін</span>
-          </div>
-        </div>
-        <div class="card">
-          <h3 class="rua-h4">Перегляди за днями</h3>
-          <div class="cols" id="daily" role="img" aria-label="Перегляди сторінки компанії за днями"></div>
-          <div class="axis rua-t-additional"><span>3 листопада</span><span>17 листопада</span><span>2 грудня</span></div>
-        </div>
-      </section>
+     <div class="panel" id="panel-improve">
+      <h1 class="rua-h1">Покращення сторінки</h1>
+      <p class="rua-t-secondary sub">Сторінка компанії «Колосок» · демонстраційні дані</p>
 
-      <section class="block" aria-labelledby="inter-h">
-        <h2 class="rua-h3" id="inter-h">Взаємодії зі сторінкою</h2>
-        <div class="card">
-          <p class="rua-t-secondary muted note">Що робили шукачі на сторінці компанії. Частка — від унікальних шукачів.</p>
-          <div class="hbars" id="interactions"></div>
-        </div>
-      </section>
+      <div class="tabs" role="tablist" aria-label="Покращення сторінки">
+        <button class="tab" role="tab" id="tab-rec" aria-controls="tp-rec" aria-selected="true">Рекомендації щодо покращення</button>
+        <button class="tab" role="tab" id="tab-new" aria-controls="tp-new" aria-selected="false" tabindex="-1">Покращена сторінка</button>
+      </div>
 
-      <section class="block" aria-labelledby="demo-h">
-        <h2 class="rua-h3" id="demo-h">Хто переглядав сторінку</h2>
-        <div class="grid2">
-          <div class="card"><h3 class="rua-h4">Вік</h3><div class="hbars" id="age"></div></div>
-          <div class="card">
-            <h3 class="rua-h4">Стать</h3>
-            <div class="stack" id="gender"></div>
-            <ul class="legend rua-t-secondary" id="gender-legend"></ul>
+      <!-- Таб 1: рекомендації -->
+      <div class="tabpanel" role="tabpanel" id="tp-rec" aria-labelledby="tab-rec">
+        <div class="card score">
+          <div class="score-head">
+            <div>
+              <h2 class="rua-h3">Сторінка заповнена на 50%</h2>
+              <p class="rua-t-secondary muted">4 блоки порожні, 1 можна покращити. Заповнені сторінки краще показують, чому у вас варто працювати.</p>
+            </div>
+            <button class="rua-btn rua-btn--primary" data-go="tp-new">Переглянути покращену сторінку</button>
           </div>
-          <div class="card"><h3 class="rua-h4">Освіта</h3><div class="hbars" id="edu"></div></div>
-          <div class="card"><h3 class="rua-h4">Досвід роботи</h3><div class="hbars" id="exp"></div></div>
+          <div class="meter" role="meter" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Заповненість сторінки"><i id="meter-fill"></i></div>
         </div>
-      </section>
-      <div class="tip rua-t-secondary" id="tip" role="tooltip" hidden></div>
+
+        <h2 class="rua-h4 group-h">Потрібно заповнити</h2>
+        <ul class="recs" id="recs-empty"></ul>
+
+        <h2 class="rua-h4 group-h">Можна покращити</h2>
+        <ul class="recs" id="recs-weak"></ul>
+
+        <h2 class="rua-h4 group-h">Уже заповнено</h2>
+        <ul class="recs done" id="recs-done"></ul>
+      </div>
+
+      <!-- Таб 2: покращена сторінка -->
+      <div class="tabpanel" role="tabpanel" id="tp-new" aria-labelledby="tab-new" hidden>
+
+        <article class="cp">
+          <div class="cp-cover is-new">
+            <span class="mark">Новий</span>
+            <p class="rua-promo-h2">Печемо хліб для всього міста</p>
+          </div>
+          <div class="cp-body">
+            <div class="cp-head">
+              <div class="cp-logo" aria-hidden="true">К</div>
+              <div>
+                <h2 class="rua-h1">Колосок <span class="verified rua-t-additional">Перевірена</span></h2>
+                <p class="rua-t-secondary muted">Понад 200 співробітників · з 2009 року на ринку · <a href="#" class="link">Сайт компанії</a></p>
+              </div>
+            </div>
+
+            <section class="cp-block">
+              <h3 class="rua-h3">Контактна інформація</h3>
+              <p class="rua-t-regular">+380 44 123 45 67 · Telegram · Viber</p>
+            </section>
+
+            <section class="cp-block is-new">
+              <span class="mark">Новий</span>
+              <h3 class="rua-h3">Переваги роботи в компанії</h3>
+              <ul class="benefits rua-t-regular" id="benefits"></ul>
+            </section>
+
+            <section class="cp-block is-new">
+              <span class="mark">Новий</span>
+              <h3 class="rua-h3">Винагороди та відзнаки</h3>
+              <ul class="awards rua-t-regular">
+                <li><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg><span>Премія «Пекар року 2025»: переможець у номінації «Найкраща команда».</span></li>
+                <li><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Сертифікат безпечності харчових продуктів ISO 22000, 2024.</span></li>
+              </ul>
+            </section>
+
+            <section class="cp-block is-upd">
+              <span class="mark">Оновлено</span>
+              <h3 class="rua-h3">Про компанію</h3>
+              <p class="rua-t-regular">«Колосок» — мережа з 18 пекарень у Києві. Щодня печемо понад 30 видів хліба і випічки за власними рецептами.</p>
+              <p class="rua-t-regular">У команді — пекарі, кондитери, продавці й водії. Новачків навчаємо безкоштовно: перші два тижні поруч наставник.</p>
+              <p class="rua-t-regular">Шукаємо людей, яким подобається робити смачні речі й працювати в дружній команді.</p>
+            </section>
+
+            <section class="cp-block is-new">
+              <span class="mark">Новий</span>
+              <h3 class="rua-h3">Фото команди й пекарень</h3>
+              <div class="photos">
+                <div class="ph">Пекарня на Подолі</div><div class="ph">Команда кондитерів</div>
+                <div class="ph">Навчання новачків</div><div class="ph">Корпоратив 2025</div>
+              </div>
+            </section>
+
+            <section class="cp-block">
+              <h3 class="rua-h3">12 вакансій компанії</h3>
+              <div class="vacs">
+                <div class="vac"><b class="rua-h4">Пекар</b><span class="rua-t-regular">24 000 грн</span><span class="rua-t-secondary muted">Київ</span></div>
+                <div class="vac"><b class="rua-h4">Продавець-касир</b><span class="rua-t-regular">20 000 грн</span><span class="rua-t-secondary muted">Київ</span></div>
+                <div class="vac"><b class="rua-h4">Кондитер</b><span class="rua-t-regular">26 000 грн</span><span class="rua-t-secondary muted">Київ</span></div>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <div class="actions">
+          <button class="rua-btn rua-btn--primary">Застосувати зміни</button>
+          <button class="rua-btn rua-btn--secondary" data-go="tp-rec">Повернутися до рекомендацій</button>
+        </div>
+      </div>
+     </div>
+
+      <!-- Системний вибір файлу -->
+      <input type="file" id="file-photos" accept="image/jpeg,image/png,image/webp" multiple hidden>
+      <input type="file" id="file-cover" accept="image/jpeg,image/png,image/webp" hidden>
+
+      <!-- Модальне вікно: переваги -->
+      <dialog class="modal" id="dlg-benefits" aria-labelledby="dlg-benefits-h">
+        <form>
+          <div class="modal-head">
+            <h2 class="rua-h2" id="dlg-benefits-h">Переваги роботи в компанії</h2>
+            <button type="button" class="modal-x" data-close aria-label="Закрити">
+              <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <p class="rua-t-secondary muted">Виберіть 4–6 переваг, які справді є у вашій компанії.</p>
+          <div class="checks rua-t-regular">
+            <label class="check"><input type="checkbox" value="Офіційне працевлаштування">Офіційне працевлаштування</label>
+            <label class="check"><input type="checkbox" value="Безкоштовне навчання">Безкоштовне навчання</label>
+            <label class="check"><input type="checkbox" value="Знижки співробітникам">Знижки співробітникам</label>
+            <label class="check"><input type="checkbox" value="Бонуси та премії">Бонуси та премії</label>
+            <label class="check"><input type="checkbox" value="Гнучкий графік">Гнучкий графік</label>
+            <label class="check"><input type="checkbox" value="Харчування за рахунок компанії">Харчування за рахунок компанії</label>
+            <label class="check"><input type="checkbox" value="Медичне страхування">Медичне страхування</label>
+            <label class="check"><input type="checkbox" value="Компенсація проїзду">Компенсація проїзду</label>
+          </div>
+          <label class="field-m">
+            <span class="rua-t-regular">Інша перевага</span>
+            <input class="rua-input" name="other" placeholder="Наприклад, корпоративний спортзал">
+          </label>
+          <p class="rua-t-secondary form-error" hidden>Виберіть хоча б одну перевагу.</p>
+          <div class="modal-actions">
+            <button type="submit" class="rua-btn rua-btn--primary">Зберегти</button>
+            <button type="button" class="rua-btn rua-btn--secondary" data-close>Скасувати</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- Модальне вікно: відзнаки -->
+      <dialog class="modal" id="dlg-awards" aria-labelledby="dlg-awards-h">
+        <form>
+          <div class="modal-head">
+            <h2 class="rua-h2" id="dlg-awards-h">Винагорода або відзнака</h2>
+            <button type="button" class="modal-x" data-close aria-label="Закрити">
+              <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+          <p class="rua-t-secondary muted">Премія, рейтинг роботодавців або сертифікат.</p>
+          <label class="field-m">
+            <span class="rua-t-regular">Назва</span>
+            <input class="rua-input" name="title" placeholder="Наприклад, премія «Пекар року»">
+          </label>
+          <label class="field-m">
+            <span class="rua-t-regular">Рік</span>
+            <select class="rua-input" name="year"><option value="">Не вказано</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option></select>
+          </label>
+          <label class="field-m">
+            <span class="rua-t-regular">Опис</span>
+            <textarea class="rua-input" name="desc" rows="3" placeholder="Наприклад, переможець у номінації «Найкраща команда»"></textarea>
+          </label>
+          <p class="rua-t-secondary form-error" hidden>Вкажіть назву відзнаки.</p>
+          <div class="modal-actions">
+            <button type="submit" class="rua-btn rua-btn--primary">Зберегти</button>
+            <button type="button" class="rua-btn rua-btn--secondary" data-close>Скасувати</button>
+          </div>
+        </form>
+      </dialog>
     </main>
   </div>
 
   <script>
-    // Демонстраційні дані
-    const fmt = n => n.toLocaleString('uk-UA').replace(/ | /g, ' ');
-    const months = ['листопада', 'грудня'];
-    const daily = [310,355,380,402,365,250,228,390,420,455,438,410,290,262,430,468,492,475,446,320,296,470,505,520,498,470,350,318,512,540];
 
-    const tip = document.getElementById('tip');
-    function bindTip(el, text) {
-      el.addEventListener('mousemove', e => {
-        tip.textContent = text; tip.hidden = false;
-        const w = tip.offsetWidth;
-        const x = e.clientX + 12 + w > innerWidth - 8 ? e.clientX - 12 - w : e.clientX + 12;
-        tip.style.left = x + 'px'; tip.style.top = (e.clientY - 36) + 'px';
-      });
-      el.addEventListener('mouseleave', () => { tip.hidden = true; });
-    }
-
-    const max = Math.max(...daily), cols = document.getElementById('daily');
-    daily.forEach((v, i) => {
-      const day = i < 28 ? (i + 3) + ' ' + months[0] : (i - 27) + ' ' + months[1];
-      const c = document.createElement('div'); c.className = 'c';
-      const bar = document.createElement('i');
-      bar.style.height = (v / max * 100) + '%';   // через CSSOM: inline-атрибути style може блокувати CSP
-      c.appendChild(bar);
-      bindTip(c, `${day}: ${fmt(v)} переглядів`);
-      cols.appendChild(c);
-    });
-
-    function hbars(id, rows, { total, unit } = {}) {
-      const el = document.getElementById(id), top = Math.max(...rows.map(r => r[1]));
-      if (unit === '%') el.classList.add('pct');
-      rows.forEach(([label, v]) => {
-        const share = total ? Math.round(v / total * 100) : v;
-        const val = unit === '%' ? `<b>${v}%</b>` : `<b>${fmt(v)}</b> · ${share}%`;
-        const row = document.createElement('div'); row.className = 'hb';
-        row.innerHTML = `<span class="label rua-t-secondary">${label}</span>
-          <div class="track"><div class="fill"></div></div>
-          <span class="val rua-t-secondary">${val}</span>`;
-        // Найбільше значення в блоці — повна ширина, решта пропорційно
-        row.querySelector('.fill').style.width = (v / top * 100) + '%';
-        bindTip(row, unit === '%' ? `${label}: ${v}% шукачів` : `${label}: ${fmt(v)} (${share}% шукачів)`);
-        el.appendChild(row);
+    // ---------- Покращення сторінки ----------
+    const I = {
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+      check: '<path d="m5 12 4.5 4.5L19 7"/>',
+    };
+    const svg = p => `<svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+    const recs = {
+      empty: [
+        ['Переваги роботи в компанії', 'Блок порожній. Шукачі порівнюють компанії саме за перевагами. Додайте 4–6 пунктів: офіційне працевлаштування, навчання, знижки, графік.', 'Додати переваги', 'dlg-benefits'],
+        ['Винагороди та відзнаки', 'Блок порожній. Премії, рейтинги й сертифікати підвищують довіру до компанії.', 'Додати відзнаки', 'dlg-awards'],
+        ['Фото команди й офісу', 'Фото немає. Покажіть, де і з ким працюватимуть люди: 4–8 фото.', 'Завантажити фото', 'file-photos'],
+        ['Обкладинка сторінки', 'Обкладинки немає, вгорі сторінки порожньо. Додайте фото або короткий слоган компанії.', 'Додати обкладинку', 'file-cover'],
+      ],
+      weak: [
+        ['Про компанію', 'Опис коротший за 300 знаків. Розкажіть, чим займається компанія, хто працює в команді і як навчаєте новачків.', 'Доповнити опис'],
+      ],
+      done: [['Назва і логотип'], ['Контактна інформація'],['Кількість співробітників і рік заснування'], ['Сайт компанії'], ['Вакансії — 12 активних']],
+    };
+    const stLabel = { empty: 'Не заповнено', weak: 'Можна покращити', done: 'Заповнено' };
+    const stIcon = { empty: I.plus, weak: I.edit, done: I.check };
+    for (const kind of ['empty', 'weak', 'done']) {
+      const ul = document.getElementById('recs-' + kind);
+      recs[kind].forEach(([title, text, cta, action]) => {
+        const li = document.createElement('li'); li.className = 'rec';
+        li.innerHTML = `<span class="ico ico--${kind}">${svg(stIcon[kind])}</span>
+          <div><h3 class="rua-h4">${title} <span class="st st--${kind}">${stLabel[kind]}</span></h3>
+          ${text ? `<p class="rua-t-secondary muted">${text}</p>` : ''}
+          <p class="rua-t-secondary picked" hidden></p></div>
+          ${cta ? `<button class="rua-btn rua-btn--secondary" ${action ? `data-action="${action}"` : ''}>${cta}</button>` : ''}`;
+        ul.appendChild(li);
       });
     }
 
-    hbars('interactions', [
-      ['Переглянули вакансії компанії', 3940],
-      ['Відгукнулися на вакансію', 1128],
-      ['Прочитали відгуки про компанію', 920],
-      ['Підписалися на компанію', 612],
-      ['Перейшли на сайт компанії', 486],
-      ['Переглянули контакти', 354],
-    ], { total: 8215 });
-    hbars('age', [['18–24', 19], ['25–34', 36], ['35–44', 26], ['45–54', 13], ['55 і більше', 6]], { unit: '%' });
-    hbars('edu', [['Вища', 54], ['Середня спеціальна', 22], ['Незакінчена вища', 14], ['Середня', 10]], { unit: '%' });
-    hbars('exp', [['Без досвіду', 12], ['До 1 року', 15], ['1–3 роки', 28], ['3–5 років', 21], ['Понад 5 років', 24]], { unit: '%' });
+    // Рекомендацію виконано: статус «Додано», іконка-галочка, кнопка «Змінити»
+    function markAdded(li, note) {
+      const st = li.querySelector('.st'); st.className = 'st st--done'; st.textContent = 'Додано';
+      const ico = li.querySelector('.ico'); ico.className = 'ico ico--done'; ico.innerHTML = svg(I.check);
+      const p = li.querySelector('.picked'); p.textContent = note; p.hidden = false;
+      li.querySelector('.rua-btn').textContent = 'Змінити';
+    }
 
-    // Стать: 2 категорії, Red-500 + Blue-500 (перевірено валідатором палітри)
-    const gender = [['Жінки', 58, 'var(--rua-chart-1)'], ['Чоловіки', 42, 'var(--rua-chart-4)']];
-    const st = document.getElementById('gender'), lg = document.getElementById('gender-legend');
-    gender.forEach(([label, v, color]) => {
-      const seg = document.createElement('i'); seg.style.cssText = `width:${v}%;background:${color}`;
-      bindTip(seg, `${label}: ${v}%`); st.appendChild(seg);
-      const li = document.createElement('li');
-      li.innerHTML = `<span class="sw"></span>${label}<b>${v}%</b>`;
-      li.querySelector('.sw').style.background = color;
-      lg.appendChild(li);
+    // Кнопки «Завантажити…» / «Додати обкладинку» — системний вибір файлу
+    document.querySelectorAll('[data-action^="file-"]').forEach(btn => {
+      const input = document.getElementById(btn.dataset.action);
+      btn.addEventListener('click', () => { input.value = ''; input.click(); });
+      input.addEventListener('change', () => {
+        const files = [...input.files]; if (!files.length) return;
+        const names = files.map(f => f.name).join(', ');
+        markAdded(btn.closest('.rec'), files.length > 1 ? `Вибрано ${files.length} фото: ${names}` : `Вибрано: ${names}`);
+      });
     });
+
+    // Кнопки «Додати переваги» / «Додати відзнаки» — модальне вікно
+    let openerBtn = null;
+    document.querySelectorAll('[data-action^="dlg-"]').forEach(btn => btn.addEventListener('click', () => {
+      openerBtn = btn; const dlg = document.getElementById(btn.dataset.action);
+      dlg.querySelector('form').reset(); dlg.querySelector('.form-error').hidden = true; dlg.showModal();
+    }));
+    document.querySelectorAll('dialog.modal').forEach(dlg => {
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });   // клік по затемненню
+      dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+      dlg.addEventListener('close', () => { if (openerBtn) openerBtn.focus(); });
+    });
+
+    document.querySelector('#dlg-benefits form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, picked = [...f.querySelectorAll('input[type=checkbox]:checked')].map(c => c.value);
+      const other = f.elements.other.value.trim(); if (other) picked.push(other);
+      const err = f.querySelector('.form-error');
+      if (!picked.length) { err.hidden = false; return; }
+      markAdded(openerBtn.closest('.rec'), `Додано ${picked.length}: ${picked.join(', ')}.`);
+      f.closest('dialog').close();
+    });
+    document.querySelector('#dlg-awards form').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target, err = f.querySelector('.form-error');
+      const { title, year } = f.elements;   // f.title — це атрибут форми, тому через elements
+      if (!title.value.trim()) { err.hidden = false; title.focus(); return; }
+      markAdded(openerBtn.closest('.rec'), `Додано: ${title.value.trim()}${year.value ? ', ' + year.value : ''}.`);
+      f.closest('dialog').close();
+    });
+    document.getElementById('meter-fill').style.width = '50%';
+
+    const benefits = [
+      ['Офіційне працевлаштування', '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13l2 2 3-4"/>'],
+      ['Безкоштовне навчання', '<path d="m3 9 9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>'],
+      ['Знижки співробітникам', '<path d="M4 12V4h8l8 8-8 8z"/><circle cx="8.5" cy="8.5" r="1"/>'],
+      ['Бонуси та премії', '<rect x="3" y="8" width="18" height="13" rx="1"/><path d="M12 8v13M3 12h18M12 8c-1-3-5-4-5-1.5S12 8 12 8s5 1 5-1.5S13 5 12 8"/>'],
+      ['Гнучкий графік змін', '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'],
+      ['Харчування за рахунок компанії', '<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 3-3 6s1 4 3 4v8"/>'],
+    ];
+    const bl = document.getElementById('benefits');
+    benefits.forEach(([t, p]) => { const li = document.createElement('li'); li.innerHTML = svg(p) + `<span>${t}</span>`; bl.appendChild(li); });
+
+    // Таби (клавіатура: стрілки ← →)
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function selectTab(tab, focus) {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => selectTab(t));
+      t.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        selectTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length], true);
+      });
+    });
+    document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => {
+      selectTab(tabs.find(t => t.getAttribute('aria-controls') === b.dataset.go));
+      document.querySelector('.content').scrollIntoView({ block: 'start' });
+    }));
+
+    // Аналітика тепер окрема сторінка: старі посилання sidebar.html#stats ведуть туди
+    const toAnalytics = () => { if (location.hash === '#stats') location.replace('analytics.html'); };
+    toAnalytics(); addEventListener('hashchange', toAnalytics);
   </script>
 </body>
 </html>

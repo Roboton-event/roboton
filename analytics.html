@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>roboton — аналітика сторінки компанії</title>
+  <link rel="stylesheet" href="assets/santa-tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--rua-bg-subtle); color: var(--rua-text); font-family: var(--rua-font); }
+    /* Відступи — припущення: у Frontify їх немає (§12) */
+    .top { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 20px;
+      background: var(--rua-bg); border-bottom: 1px solid var(--rua-border); }
+    .top img { width: 32px; height: 32px; }
+    .rua-icon { flex-shrink: 0; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+    .content { max-width: 1024px; margin: 0 auto; padding: 24px 32px 48px; }
+    .back { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px; color: var(--rua-red-700); text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    .content h1 { margin: 0 0 4px; }
+    .content h2, .content h3 { margin: 0 0 12px; }
+    .sub { margin: 0 0 24px; color: var(--rua-text-secondary); }
+    .muted { color: var(--rua-text-secondary); }
+    .block { margin-bottom: 32px; }
+
+    /* Картки на сірому фоні (§7); відступи — припущення */
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .tile, .card { background: var(--rua-bg); border: 1px solid var(--rua-border); border-radius: var(--rua-radius-sm); padding: 20px; }
+    .tile { display: flex; flex-direction: column; gap: 4px; }
+    .tile .rua-h1 { white-space: nowrap; }
+    /* Воронка: стрілка між плитками на широкому екрані */
+    .funnel-wrap { container-type: inline-size; }
+    .funnel { grid-template-columns: minmax(0, 1fr); }
+    .funnel .tile { position: relative; }
+    @container (min-width: 640px) {
+      .funnel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .funnel .tile + .tile::before { content: "→"; position: absolute; left: -6px; top: 50%; transform: translate(-50%, -50%);
+        color: var(--rua-text-secondary); font-size: 16px; line-height: 1; }
+    }
+    .delta { color: var(--rua-green-700); }
+    .note { margin: 0 0 16px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+    /* Стовпчики за днями: один ряд, Red-500 (--rua-chart-1) */
+    .cols { display: flex; align-items: flex-end; gap: 2px; height: 160px; border-bottom: 1px solid var(--rua-border); }
+    .cols .c { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; }
+    .cols .c i { display: block; width: 100%; background: var(--rua-chart-1); border-radius: 4px 4px 0 0; }
+    .cols .c:hover i { background: var(--rua-red-600); }
+    .axis { display: flex; justify-content: space-between; color: var(--rua-text-secondary); margin-top: 4px; }
+
+    /* Горизонтальні смуги з підписами */
+    .hbars { display: grid; gap: 12px; }
+    .hb { display: grid; grid-template-columns: minmax(120px, 200px) 1fr 96px; gap: 12px; align-items: center; }
+    .hbars.pct .hb { grid-template-columns: 140px minmax(0, 1fr) 40px; }
+    .hb .track { height: 12px; min-width: 0; }
+    .hb .fill { height: 100%; background: var(--rua-chart-1); border-radius: 0 4px 4px 0; min-width: 2px; }
+    .hb .val { text-align: right; white-space: nowrap; }
+    .hb .val b { font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); }
+
+    .stack { display: flex; gap: 2px; height: 24px; margin: 8px 0 16px; }
+    .stack i { display: block; height: 100%; }
+    .stack i:first-child { border-radius: 4px 0 0 4px; }
+    .stack i:last-child { border-radius: 0 4px 4px 0; }
+    .legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .legend li { display: flex; align-items: center; gap: 8px; }
+    .legend .sw { width: 12px; height: 12px; border-radius: 2px; }
+    .legend b { margin-left: auto; font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); color: var(--rua-text); }
+
+    /* Заклик покращити сторінку */
+    .cta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      background: var(--rua-bg); border: 1px solid var(--rua-border); border-radius: var(--rua-radius-sm); padding: 24px; }
+    .cta h2 { margin: 0 0 4px; }
+    .cta p { margin: 0; max-width: 520px; }
+    a.rua-btn { display: inline-block; text-decoration: none; }
+
+    .tip { position: fixed; pointer-events: none; background: var(--rua-black-700); color: var(--rua-text-inverse);
+      padding: 6px 10px; border-radius: var(--rua-radius-sm); white-space: nowrap; z-index: 10; }
+
+    @media (max-width: 720px) {
+      .content { padding: 20px 16px 40px; }
+      .grid2 { grid-template-columns: minmax(0, 1fr); }
+      .hb, .hbars.pct .hb { grid-template-columns: minmax(0, 1fr) 72px; }
+      .hb .label { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <img src="assets/logo-mark.png" alt="robota.ua">
+    <span class="rua-h4">robota.ua</span>
+  </header>
+
+  <main class="content">
+    <a class="back rua-t-secondary" href="./">
+      <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Головна кабінету</a>
+      <h1 class="rua-h1">Аналітика сторінки компанії</h1>
+      <p class="rua-t-secondary sub">Сторінка компанії · 3 листопада — 2 грудня · демонстраційні дані</p>
+
+      <section class="block" aria-labelledby="views-h">
+        <h2 class="rua-h3" id="views-h">Перегляди сторінки компанії</h2>
+        <div class="tiles">
+          <div class="tile">
+            <span class="rua-t-secondary">Усього переглядів</span>
+            <span class="rua-h1">12 480</span>
+            <span class="rua-t-secondary delta">↑ 18% порівняно з попередніми 30 днями</span>
+          </div>
+          <div class="tile">
+            <span class="rua-t-secondary">Унікальні шукачі</span>
+            <span class="rua-h1">8 215</span>
+            <span class="rua-t-secondary delta">↑ 12% порівняно з попередніми 30 днями</span>
+          </div>
+          <div class="tile">
+            <span class="rua-t-secondary">Середній час на сторінці</span>
+            <span class="rua-h1">1 хв 40 с</span>
+            <span class="rua-t-secondary muted">Без змін</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="rua-h4">Перегляди за днями</h3>
+          <div class="cols" id="daily" role="img" aria-label="Перегляди сторінки компанії за днями"></div>
+          <div class="axis rua-t-additional"><span>3 листопада</span><span>17 листопада</span><span>2 грудня</span></div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="inter-h">
+        <h2 class="rua-h3" id="inter-h">Взаємодії зі сторінкою</h2>
+        <div class="card">
+          <p class="rua-t-secondary muted note">Що робили шукачі на сторінці компанії. Частка — від унікальних шукачів.</p>
+          <div class="hbars" id="interactions"></div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="vac-h">
+        <h2 class="rua-h3" id="vac-h">Переходи на вакансії зі сторінки компанії</h2>
+        <div class="funnel-wrap"><div class="tiles funnel">
+          <div class="tile">
+            <span class="rua-t-secondary">Переглянули сторінку</span>
+            <span class="rua-h1">8 215</span>
+            <span class="rua-t-secondary muted">унікальних шукачів</span>
+          </div>
+          <div class="tile">
+            <span class="rua-t-secondary">Перейшли на вакансію</span>
+            <span class="rua-h1">3 940</span>
+            <span class="rua-t-secondary muted">48% тих, хто переглянув сторінку</span>
+          </div>
+          <div class="tile">
+            <span class="rua-t-secondary">Відгукнулися після переходу</span>
+            <span class="rua-h1">1 128</span>
+            <span class="rua-t-secondary muted">29% тих, хто перейшов</span>
+          </div>
+        </div></div>
+        <div class="card">
+          <h3 class="rua-h4">Переходи за вакансіями</h3>
+          <p class="rua-t-secondary muted note">Усього 5 320 переходів: один шукач міг відкрити кілька вакансій. Частка — від усіх переходів.</p>
+          <div class="hbars" id="vac-clicks"></div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="demo-h">
+        <h2 class="rua-h3" id="demo-h">Хто переглядав сторінку</h2>
+        <div class="grid2">
+          <div class="card"><h3 class="rua-h4">Вік</h3><div class="hbars" id="age"></div></div>
+          <div class="card">
+            <h3 class="rua-h4">Стать</h3>
+            <div class="stack" id="gender"></div>
+            <ul class="legend rua-t-secondary" id="gender-legend"></ul>
+          </div>
+          <div class="card"><h3 class="rua-h4">Освіта</h3><div class="hbars" id="edu"></div></div>
+          <div class="card"><h3 class="rua-h4">Досвід роботи</h3><div class="hbars" id="exp"></div></div>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="cta-h">
+        <div>
+          <h2 class="rua-h3" id="cta-h">Як отримати більше переглядів і відгуків</h2>
+          <p class="rua-t-secondary muted">На сторінці компанії порожні 4 блоки: переваги, винагороди, фото й обкладинка. Подивіться, що варто заповнити.</p>
+        </div>
+        <a class="rua-btn rua-btn--primary" href="sidebar.html#improve">Покращити сторінку</a>
+      </section>
+  </main>
+  <div class="tip rua-t-secondary" id="tip" role="tooltip" hidden></div>
+
+  <script>
+    // Демонстраційні дані
+    const fmt = n => n.toLocaleString('uk-UA').replace(/ | /g, ' ');
+    const months = ['листопада', 'грудня'];
+    const daily = [310,355,380,402,365,250,228,390,420,455,438,410,290,262,430,468,492,475,446,320,296,470,505,520,498,470,350,318,512,540];
+
+    const tip = document.getElementById('tip');
+    function bindTip(el, text) {
+      el.addEventListener('mousemove', e => {
+        tip.textContent = text; tip.hidden = false;
+        const w = tip.offsetWidth;
+        const x = e.clientX + 12 + w > innerWidth - 8 ? e.clientX - 12 - w : e.clientX + 12;
+        tip.style.left = x + 'px'; tip.style.top = (e.clientY - 36) + 'px';
+      });
+      el.addEventListener('mouseleave', () => { tip.hidden = true; });
+    }
+
+    const max = Math.max(...daily), cols = document.getElementById('daily');
+    daily.forEach((v, i) => {
+      const day = i < 28 ? (i + 3) + ' ' + months[0] : (i - 27) + ' ' + months[1];
+      const c = document.createElement('div'); c.className = 'c';
+      const bar = document.createElement('i');
+      bar.style.height = (v / max * 100) + '%';   // через CSSOM: inline-атрибути style може блокувати CSP
+      c.appendChild(bar);
+      bindTip(c, `${day}: ${fmt(v)} переглядів`);
+      cols.appendChild(c);
+    });
+
+    function hbars(id, rows, { total, unit, of = 'шукачів' } = {}) {
+      const el = document.getElementById(id), top = Math.max(...rows.map(r => r[1]));
+      if (unit === '%') el.classList.add('pct');
+      rows.forEach(([label, v]) => {
+        const share = total ? Math.round(v / total * 100) : v;
+        const val = unit === '%' ? `<b>${v}%</b>` : `<b>${fmt(v)}</b> · ${share}%`;
+        const row = document.createElement('div'); row.className = 'hb';
+        row.innerHTML = `<span class="label rua-t-secondary">${label}</span>
+          <div class="track"><div class="fill"></div></div>
+          <span class="val rua-t-secondary">${val}</span>`;
+        // Найбільше значення в блоці — повна ширина, решта пропорційно
+        row.querySelector('.fill').style.width = (v / top * 100) + '%';
+        bindTip(row, unit === '%' ? `${label}: ${v}% ${of}` : `${label}: ${fmt(v)} (${share}% ${of})`);
+        el.appendChild(row);
+      });
+    }
+
+    hbars('interactions', [
+      ['Переглянули вакансії компанії', 3940],
+      ['Відгукнулися на вакансію', 1128],
+      ['Прочитали відгуки про компанію', 920],
+      ['Підписалися на компанію', 612],
+      ['Перейшли на сайт компанії', 486],
+      ['Переглянули контакти', 354],
+    ], { total: 8215 });
+    // Переходи на вакансії саме зі сторінки компанії; сума = 5 320
+    hbars('vac-clicks', [
+      ['Пекар', 1860],
+      ['Продавець-касир', 1420],
+      ['Кондитер', 980],
+      ['Водій-експедитор', 610],
+      ['Прибиральник', 450],
+    ], { total: 5320, of: 'переходів' });
+    hbars('age', [['18–24', 19], ['25–34', 36], ['35–44', 26], ['45–54', 13], ['55 і більше', 6]], { unit: '%' });
+    hbars('edu', [['Вища', 54], ['Середня спеціальна', 22], ['Незакінчена вища', 14], ['Середня', 10]], { unit: '%' });
+    hbars('exp', [['Без досвіду', 12], ['До 1 року', 15], ['1–3 роки', 28], ['3–5 років', 21], ['Понад 5 років', 24]], { unit: '%' });
+
+    // Стать: 2 категорії, Red-500 + Blue-500 (перевірено валідатором палітри)
+    const gender = [['Жінки', 58, 'var(--rua-chart-1)'], ['Чоловіки', 42, 'var(--rua-chart-4)']];
+    const st = document.getElementById('gender'), lg = document.getElementById('gender-legend');
+    gender.forEach(([label, v, color]) => {
+      const seg = document.createElement('i'); seg.style.cssText = `width:${v}%;background:${color}`;
+      bindTip(seg, `${label}: ${v}%`); st.appendChild(seg);
+      const li = document.createElement('li');
+      li.innerHTML = `<span class="sw"></span>${label}<b>${v}%</b>`;
+      li.querySelector('.sw').style.background = color;
+      lg.appendChild(li);
+    });
+  </script>
+</body>
+</html>
