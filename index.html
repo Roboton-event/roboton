@@ -34,6 +34,11 @@
 
     .small { height: 62px; padding: 0 20px; }
     .small .rua-icon { stroke-width: 1.5; }
+    .ladybug { stroke: none; }
+    .ladybug .petals { fill: var(--rua-green-500); }
+    .ladybug .shell { fill: var(--rua-red-500); }
+    .ladybug .dot { fill: var(--rua-black-700); }
+    .ladybug .ink { fill: none; stroke: var(--rua-black-700); stroke-width: 1; stroke-linecap: round; }
     .small .val { margin-left: auto; color: var(--rua-text-secondary); }
     .small .val b { font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); }
 
@@ -148,7 +153,14 @@
         <span class="val"><b class="rua-h4">805</b> <span class="rua-t-additional">балів</span></span>
       </div>
       <a class="tile small rua-t-regular" href="analytics.html">
-        <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>
+        <svg class="rua-icon ladybug" viewBox="0 0 24 24" aria-hidden="true">
+          <g class="petals"><circle cx="19" cy="12" r="4"/><circle cx="15.5" cy="18.1" r="4"/><circle cx="8.5" cy="18.1" r="4"/><circle cx="5" cy="12" r="4"/><circle cx="8.5" cy="5.9" r="4"/><circle cx="15.5" cy="5.9" r="4"/></g>
+          <path class="ink" d="M10.6 6.2 9.2 4.4M13.4 6.2l1.4-1.8"/>
+          <circle class="dot" cx="12" cy="7.6" r="2.2"/>
+          <ellipse class="shell" cx="12" cy="13.4" rx="5" ry="5.4"/>
+          <path class="ink" d="M12 8.6v10"/>
+          <g class="dot"><circle cx="9.7" cy="11.7" r="1"/><circle cx="14.3" cy="11.7" r="1"/><circle cx="9.9" cy="15.4" r="1"/><circle cx="14.1" cy="15.4" r="1"/></g>
+        </svg>
         Аналітика сторінки компанії
       </a>
     </div>
