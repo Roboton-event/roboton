@@ -20,6 +20,27 @@
     .how { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; color: var(--rua-red-600);
       font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); }
 
+    /* Банер «Сторінка заповнена»: нейтральний сірий фон, щоб не перебивав плитки кабінету */
+    [hidden] { display: none !important; }
+    .improve { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; padding: 20px 24px;
+      background: var(--rua-bg-subtle); border-radius: var(--rua-radius-lg); }
+    .improve-ico { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--rua-bg); color: var(--rua-text-secondary); }
+    .improve-ico .rua-icon { width: 24px; height: 24px; stroke-width: 1.5; }
+    .improve-text { flex: 1; min-width: 0; }
+    .improve h2 { margin: 0 0 4px; }
+    .improve p { margin: 0 0 12px; }
+    .improve-meter { max-width: 420px; height: 8px; border-radius: var(--rua-radius-pill); background: var(--rua-black-200); overflow: hidden; }
+    .improve-meter i { display: block; height: 100%; border-radius: var(--rua-radius-pill); background: var(--rua-primary); }
+    .improve-actions { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .improve .rua-btn { text-decoration: none; white-space: nowrap; }
+    /* Другорядна дія — текстова кнопка, як у банері брендування в налаштуваннях */
+    .improve-hide { background: none; border: 0; padding: 6px 4px; cursor: pointer; color: var(--rua-text-secondary);
+      text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; border-radius: var(--rua-radius-sm); }
+    .improve-hide:hover { color: var(--rua-text); }
+    .improve-hide:focus-visible { outline: 2px solid var(--rua-text); outline-offset: 2px; }
+    .improve .rua-btn:focus-visible { outline: 2px solid var(--rua-text); outline-offset: 2px; }
+
     .tile { position: relative; display: flex; align-items: center; gap: 12px; background: var(--rua-bg);
       border-radius: var(--rua-radius-lg); color: var(--rua-text); text-decoration: none;
       box-shadow: 0 0 0 1px var(--rua-black-200), 0 4px 12px color-mix(in srgb, var(--rua-black-800) 8%, transparent); }
@@ -33,6 +54,9 @@
 
     .small { height: 62px; padding: 0 20px; }
     .small .rua-icon { stroke-width: 1.5; }
+    /* Бейдж «Нове» — як у меню налаштувань і в меню акаунта */
+    .badge-new { padding: 4px 8px; border-radius: var(--rua-radius-pill); border: 1px solid var(--rua-green-400);
+      background: var(--rua-green-100); color: var(--rua-green-700); font-size: var(--rua-text-additional-size); line-height: 12px; }
     .small .val { margin-left: auto; color: var(--rua-text-secondary); }
     .small .val b { font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); }
 
@@ -79,6 +103,9 @@
       .grid2 { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 600px) {
+      .improve { flex-wrap: wrap; padding: 16px; }
+      .improve-actions { align-items: flex-start; }
+      .improve-ico { display: none; }
       .page { padding: 24px 16px 40px; }
       .hello h1 { font-size: 24px; line-height: 30px; }
       .grid4 { gap: 12px; margin-bottom: 12px; }
@@ -103,6 +130,20 @@
           <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
       </div>
     </section>
+
+    <!-- Банер про заповненість сторінки компанії: веде на «Покращення сторінки» -->
+    <aside class="improve" aria-labelledby="improve-h">
+      <span class="improve-ico"><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span>
+      <div class="improve-text">
+        <h2 class="rua-h4" id="improve-h">Сторінка компанії заповнена на 50%</h2>
+        <p class="rua-t-secondary">4 блоки порожні. Заповніть їх, і шукачі частіше відкриватимуть сторінку компанії та ваші вакансії.</p>
+        <div class="improve-meter" role="meter" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100" aria-label="Заповненість сторінки"><i style="width: 50%"></i></div>
+      </div>
+      <div class="improve-actions">
+        <a class="rua-btn rua-btn--primary" href="sidebar.html#improve">Покращити сторінку</a>
+        <button type="button" class="improve-hide rua-t-secondary" id="improve-hide">Більше не показувати</button>
+      </div>
+    </aside>
 
     <div class="grid4">
       <div class="tile big">
@@ -167,6 +208,7 @@
       <a class="tile small rua-t-regular" href="analytics.html">
         <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>
         Аналітика сторінки компанії
+        <span class="badge-new">Нове</span>
       </a>
     </div>
 
@@ -209,6 +251,12 @@
   </main>
 
   <script>
+    // «Більше не показувати» ховає банер до перезавантаження сторінки, як банер брендування в налаштуваннях
+    document.getElementById('improve-hide').addEventListener('click', () => {
+      document.querySelector('.improve').hidden = true;
+      const h = document.querySelector('.hello h1'); h.setAttribute('tabindex', '-1'); h.focus();   // фокус не губиться
+    });
+
     // Декоративний «QR-код»: три кутові квадрати й псевдовипадкові модулі. Не сканується.
     const qr = document.getElementById('qr'), ns = 'http://www.w3.org/2000/svg';
     const rect = (x, y, w, h, fill) => { const r = document.createElementNS(ns, 'rect');

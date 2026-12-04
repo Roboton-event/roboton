@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280">
+  <title>roboton — розвиток бренду</title>
+  <link rel="stylesheet" href="assets/santa-tokens.css">
+  <!--
+    Спрощена копія сторінки «Розвиток бренду» (dev.robota.ua/my/services/brand). Лише десктоп.
+    Без ілюстрацій і макетів профілю: лише тексти, ціни й кнопки. «Купити» — демо, нічого не замовляє.
+    Фон блоку послуг — Purple-100: фіолетова палітра для брендових послуг (§2).
+    Відступи, тіні й ширина 1220px — припущення (§12); радіуси 20px і пігулки — [prod].
+  -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 1280px; background: var(--rua-bg); color: var(--rua-text); font-family: var(--rua-font); }
+    .rua-icon { flex-shrink: 0; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .page { width: 1220px; margin: 0 auto; padding: 24px 0 60px; }
+
+    /* Вкладки розділу «Послуги» — макет, працює лише поточна */
+    .tabs { display: flex; padding: 4px; border-radius: var(--rua-radius-pill); background: var(--rua-black-100); margin-bottom: 48px; }
+    .tabs span { flex: 1; position: relative; padding: 10px 12px; border-radius: var(--rua-radius-pill); text-align: center; font-size: 14px; line-height: 20px; }
+    .tabs .on { background: var(--rua-bg); font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold);
+      box-shadow: 0 2px 6px color-mix(in srgb, var(--rua-black-800) 8%, transparent); }
+    .tabs .new { position: absolute; top: -8px; right: 8px; padding: 2px 6px; border-radius: var(--rua-radius-pill); border: 1px solid var(--rua-green-400);
+      background: var(--rua-green-100); color: var(--rua-green-700); font-size: 10px; line-height: 12px; }
+
+    .hero { padding: 0 20px 40px; }
+    .hero h1 { margin: 0 0 16px; max-width: 760px; }
+    .hero p { margin: 0; }
+
+    .offers { padding: 40px 40px 24px; border-radius: var(--rua-radius-lg); background: var(--rua-purple-100); }
+    .offer + .offer { margin-top: 48px; }
+    .offer h2 { margin: 0 0 24px; }
+    .offer h2 em { font-style: normal; color: var(--rua-purple-600); }
+    .feats { list-style: none; margin: 0 0 24px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .feats li { display: grid; grid-template-columns: 28px 1fr; gap: 2px 12px; }
+    .feats b { font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); }
+    .feats small { grid-column: 2; color: var(--rua-text-secondary); }
+    .num { grid-row: span 2; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+      color: var(--rua-text-inverse); font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); font-size: 14px; }
+    .n1 { background: var(--rua-green-700); } .n2 { background: var(--rua-purple-600); } .n3 { background: var(--rua-red-700); } .n4 { background: var(--rua-blue-600); }
+
+    .buy { display: flex; align-items: center; gap: 24px; padding: 20px 20px 20px 24px; margin-top: 12px; border-radius: var(--rua-radius-lg); background: var(--rua-bg); }
+    .buy .txt { flex: 1; }
+    .buy h3 { margin: 0 0 4px; }
+    .buy p { margin: 0; color: var(--rua-text-secondary); }
+    .price { font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); font-size: 20px; line-height: 30px; white-space: nowrap; }
+    .buy .rua-btn { min-width: 160px; display: inline-flex; justify-content: center; align-items: center; gap: 8px; }
+    .buy .rua-btn.done { background: var(--rua-green-100); color: var(--rua-green-700); cursor: default; }
+    .buy .rub { width: 240px; }
+
+    .card { margin-top: 32px; padding: 32px 40px; border-radius: var(--rua-radius-lg);
+      box-shadow: 0 0 0 1px var(--rua-black-200), 0 4px 12px color-mix(in srgb, var(--rua-black-800) 6%, transparent); }
+    .card h2 { margin: 0 0 16px; }
+    .mgr { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; margin: 16px 0 0; padding-left: 20px; }
+
+    .faq details { border-top: 1px solid var(--rua-border); }
+    .faq details:first-of-type { border-top: 0; }
+    .faq summary { display: flex; align-items: center; gap: 12px; padding: 16px 0; cursor: pointer; list-style: none;
+      font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::before { content: "+"; flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--rua-text); color: var(--rua-text-inverse); font-size: 16px; line-height: 1; }
+    .faq details[open] summary::before { content: "−"; }
+    .faq summary:focus-visible { outline: 2px solid var(--rua-text); outline-offset: 2px; border-radius: var(--rua-radius-sm); }
+    .faq .ans { margin: 0 0 16px 32px; }
+    .faq .ans p { margin: 0 0 8px; }
+    .faq ul { margin: 0; padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <script src="assets/header.js"></script>
+
+  <main class="page">
+    <nav class="tabs rua-t-regular" aria-label="Послуги">
+      <span>Публікації</span>
+      <span>Підсилити вакансії <span class="new">Нове</span></span>
+      <span class="on" aria-current="page">Розвиток бренду</span>
+      <span>Керування послугами</span>
+      <span>Ліміти</span>
+      <span>Мої замовлення</span>
+    </nav>
+
+    <section class="hero">
+      <h1 class="rua-h1">Підсильте бренд роботодавця в очах кандидатів</h1>
+      <p class="rua-t-large">Виділяйтеся брендованим профілем і логотипом на популярних сторінках.</p>
+    </section>
+
+    <section class="offers" aria-label="Послуги з розвитку бренду">
+      <div class="offer">
+        <h2 class="rua-h3">Дивуйте кандидатів <em>особливим профілем</em></h2>
+        <ul class="feats rua-t-regular">
+          <li><span class="num n1">1</span><b>Брендований кавер</b><small class="rua-t-secondary">виділить вас серед конкурентів</small></li>
+          <li><span class="num n2">2</span><b>Головна інформація про компанію</b><small class="rua-t-secondary">познайомить кандидатів з роботодавцем</small></li>
+          <li><span class="num n3">3</span><b>Індивідуальний дизайн</b><small class="rua-t-secondary">зробить вас впізнаваними</small></li>
+        </ul>
+        <div class="buy">
+          <div class="txt"><h3 class="rua-h4">Профіль компанії</h3><p class="rua-t-secondary">Брендований профіль на сайті на 3 місяці</p></div>
+          <span class="price">54 999 грн</span>
+          <button type="button" class="rua-btn rua-btn--primary" data-buy>Купити</button>
+        </div>
+      </div>
+
+      <div class="offer">
+        <h2 class="rua-h3">Розкажіть про компанію в <em>розширеному профілі</em></h2>
+        <ul class="feats rua-t-regular">
+          <li><span class="num n1">1</span><b>Брендований кавер</b><small class="rua-t-secondary">виділить вас серед конкурентів</small></li>
+          <li><span class="num n2">2</span><b>Головна інформація про компанію</b><small class="rua-t-secondary">познайомить кандидатів з роботодавцем</small></li>
+          <li><span class="num n3">3</span><b>До 5 сторінок з власним наповненням</b><small class="rua-t-secondary">розкриють бренд роботодавця на повну</small></li>
+          <li><span class="num n4">4</span><b>Індивідуальний дизайн</b><small class="rua-t-secondary">зробить вас впізнаваними</small></li>
+        </ul>
+        <div class="buy">
+          <div class="txt"><h3 class="rua-h4">Розширений профіль компанії</h3><p class="rua-t-secondary">Розширений брендований профіль на сайті на 3 місяці</p></div>
+          <span class="price">62 999 грн</span>
+          <button type="button" class="rua-btn rua-btn--primary" data-buy>Купити</button>
+        </div>
+      </div>
+
+      <div class="offer">
+        <h2 class="rua-h3">Будьте помітні всім кандидатам із <em>логотипом</em> на популярних сторінках</h2>
+        <div class="buy">
+          <div class="txt"><h3 class="rua-h4">Логотип на головній сторінці</h3><p class="rua-t-secondary">Ваш логотип на головній сторінці сайту на 1 місяць</p></div>
+          <span class="price">34 999 грн</span>
+          <button type="button" class="rua-btn rua-btn--primary" data-buy>Купити</button>
+        </div>
+        <div class="buy">
+          <div class="txt"><h3 class="rua-h4">Логотип у вибраній рубриці</h3><p class="rua-t-secondary">Ваш логотип на вакансіях компанії у вибраній рубриці на 1 місяць</p></div>
+          <div class="rub">
+            <select id="rubric" aria-label="Рубрика" data-placeholder>
+              <option value="">Виберіть рубрику</option>
+              <option>Виробництво</option><option>Продажі</option><option>Логістика</option>
+              <option>Готельно-ресторанний бізнес</option><option>Офіс</option><option>IT</option>
+            </select>
+          </div>
+          <button type="button" class="rua-btn rua-btn--primary" data-buy id="rubric-buy" disabled>Купити</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="rua-h3">Ви в надійних руках експертного менеджера</h2>
+      <p class="rua-t-regular" style="margin: 0 0 8px"><b>Ваш персональний менеджер</b> · демо</p>
+      <ul class="mgr rua-t-regular">
+        <li>Допоможе вибрати потрібні послуги.</li>
+        <li>Супроводить оплату й допоможе з юридичними питаннями.</li>
+        <li>Проконсультує щодо роботи продукту.</li>
+        <li>Допоможе з усіма іншими питаннями.</li>
+      </ul>
+    </section>
+
+    <section class="card faq">
+      <h2 class="rua-h3">Запитання й відповіді</h2>
+      <details open>
+        <summary>Що таке «Логотип на головній сторінці» та «Логотип у рубриці»?</summary>
+        <div class="ans rua-t-regular"><ul>
+          <li>«Логотип на головній сторінці» — логотип вашої компанії на головній сторінці robota.ua.</li>
+          <li>«Логотип у рубриці» — логотип на картці вакансії вашої компанії у вибраній рубриці.</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary>Що таке бренд роботодавця і навіщо він компанії?</summary>
+        <div class="ans rua-t-regular"><p>Це те, як кандидати бачать компанію як місце роботи. Сильний бренд допомагає швидше знаходити людей і довше їх утримувати.</p></div>
+      </details>
+      <details>
+        <summary>Як бренд роботодавця впливає на відгуки на вакансії?</summary>
+        <div class="ans rua-t-regular"><p>Кандидати частіше відгукуються на вакансії компаній, про які вже щось знають. Брендований профіль показує, чому у вас варто працювати.</p></div>
+      </details>
+      <details>
+        <summary>Чи потрібен великий бюджет, щоб посилювати бренд роботодавця?</summary>
+        <div class="ans rua-t-regular"><p>Ні. Почніть з логотипа в рубриці або з профілю компанії, а потім додавайте інші послуги.</p></div>
+      </details>
+      <details>
+        <summary>Кому підходять послуги з розвитку бренду?</summary>
+        <div class="ans rua-t-regular"><p>Компаніям, які наймають регулярно або конкурують за кандидатів з іншими роботодавцями.</p></div>
+      </details>
+    </section>
+  </main>
+
+  <script src="assets/dropdown.js"></script>
+  <script>
+    {
+      // «Купити» — демо: кнопка лише показує, що послугу додано в кошик
+      const CART = '<svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg>У кошику';
+      document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => {
+        b.innerHTML = CART; b.classList.add('done'); b.disabled = true;
+        b.closest('.buy').querySelector('select')?.closest('.dd')?.querySelector('.dd-btn')?.setAttribute('disabled', '');
+      }));
+      // Логотип у рубриці: купити можна лише після вибору рубрики
+      const rub = document.getElementById('rubric'), rubBuy = document.getElementById('rubric-buy');
+      rub.addEventListener('change', () => { if (!rubBuy.classList.contains('done')) rubBuy.disabled = !rub.value; });
+    }
+  </script>
+</body>
+</html>

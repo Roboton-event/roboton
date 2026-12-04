@@ -73,8 +73,9 @@
     .ico--empty { background: var(--rua-red-100); color: var(--rua-red-700); }
     .ico--weak { background: var(--rua-yellow-100); color: var(--rua-yellow-800); }
     .ico--done { background: var(--rua-green-100); color: var(--rua-green-700); }
-    .recs.done .rec { padding: 12px 20px; }
+    .recs.done .rec { padding: 12px 20px; align-items: center; }
     .recs.done .rec p { display: none; }
+    .recs.done .rec h3 { margin: 0; }   /* опису немає — відступ під заголовком зсував його вгору */
 
     /* Макет покращеної сторінки. Картинок, яких немає, — SVG-ілюстрації (будує скрипт).
        Затемнення під білим текстом обкладинки — правило фонових фото (§8) */
@@ -399,7 +400,7 @@
           <p class="rua-t-secondary">Брендований профіль з кавером та індивідуальним дизайном, логотип на головній сторінці robota.ua — кандидати частіше помічають вас і відкривають сторінку компанії.</p>
         </div>
         <div class="pf-promo-actions">
-          <a class="rua-btn rua-btn--primary" href="https://dev.robota.ua/my/services/brand" target="_blank" rel="noopener">Дізнатися про брендування</a>
+          <a class="rua-btn rua-btn--primary" href="brand.html">Дізнатися про брендування</a>
           <button type="button" class="pf-promo-hide rua-t-secondary" id="pf-promo-hide">Більше не показувати</button>
         </div>
       </aside>
