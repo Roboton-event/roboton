@@ -1,6 +1,7 @@
 // Хедер кабінету роботодавця, як на dev.robota.ua — спільний для всіх сторінок.
 // Сторінка ставить порожній <header id="site-header"></header>, скрипт його заповнює.
-// Працює лише меню акаунта і пункт «Налаштування» в ньому: він веде на sidebar.html#profile.
+// Працюють лише логотип (веде на головну index.html), меню акаунта і пункт «Налаштування» в ньому
+// (веде на sidebar.html#profile).
 // Решта пунктів — макет, вони нікуди не ведуть.
 // Висота 60px, відступи й ширина меню 320px — з продакшену [prod]; тінь — припущення.
 (() => {
@@ -12,7 +13,9 @@
     background: var(--rua-bg); box-shadow: 0 2px 8px color-mix(in srgb, var(--rua-black-800) 8%, transparent); }
   .hdr .rua-icon { stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .hdr-apps { display: grid; place-items: center; width: 20px; color: var(--rua-black-500); margin-right: 10px; }
-  .hdr-logo { display: block; width: 20px; height: 20px; margin-right: 10px; }
+  .hdr-logo { display: block; margin-right: 10px; border-radius: 50%; }
+  .hdr-logo img { display: block; width: 20px; height: 20px; }
+  .hdr-logo:focus-visible { outline: 2px solid var(--rua-text); outline-offset: 2px; }
   .hdr-nav { display: flex; align-items: center; }
   .hdr-nav span { padding: 20px 10px; font-size: 16px; line-height: 20px; color: var(--rua-black-500); }
   .hdr-pub { display: inline-flex; align-items: center; gap: 10px; margin-left: 10px; padding: 10px 20px;
@@ -87,7 +90,7 @@
   host.className = 'hdr';
   host.innerHTML = `
     <span class="hdr-apps" title="Сервіси robota.ua">${ic(I.apps, 18)}</span>
-    <img class="hdr-logo" src="assets/logo-mark.png" alt="robota.ua">
+    <a class="hdr-logo" href="index.html" title="На головну"><img src="assets/logo-mark.png" alt="robota.ua — на головну"></a>
     <nav class="hdr-nav" aria-label="Розділи кабінету"><span>Вакансії</span><span>Резюме</span><span>Послуги</span></nav>
     <span class="hdr-pub">${ic(I.plus)}Опублікувати</span>
     <div class="hdr-right">

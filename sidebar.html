@@ -115,6 +115,8 @@
     .vacs { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
     .vac { display: flex; flex-direction: column; gap: 4px; padding: 16px; border: 1px solid var(--rua-border); border-radius: var(--rua-radius-sm); }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .actions a.rua-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+    .actions a.rua-btn .rua-icon { stroke-width: 1.5; }
 
 
 
@@ -694,6 +696,10 @@
 
         <h2 class="rua-h4 group-h">Уже заповнено</h2>
         <ul class="recs done" id="recs-done"></ul>
+
+        <div class="actions">
+          <a class="rua-btn rua-btn--secondary" href="analytics.html"><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>Аналітика сторінки компанії</a>
+        </div>
       </div>
 
       <!-- Таб 2: покращена сторінка -->
