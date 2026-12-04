@@ -2,19 +2,18 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=1280">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>roboton — головна кабінету</title>
   <link rel="stylesheet" href="assets/santa-tokens.css">
   <style>
-    /* Статичний макет головної кабінету роботодавця. Лише десктоп.
+    /* Статичний макет головної кабінету роботодавця. Як на dev.robota.ua, підлаштовується під ширину:
+       4 колонки плиток на широкому екрані, 2 — на вужчому (точки перелому — припущення).
        Тіні й відступи — припущення (у дизайн-системі їх немає, §12); радіус 20px — [prod] */
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--rua-bg); color: var(--rua-text); font-family: var(--rua-font); min-width: 1280px; }
-    .top { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 20px; border-bottom: 1px solid var(--rua-border); }
-    .top img { width: 32px; height: 32px; }
-    .page { width: 1220px; margin: 0 auto; padding: 40px 0 60px; }
+    body { margin: 0; background: var(--rua-bg); color: var(--rua-text); font-family: var(--rua-font); }
+    .page { max-width: 1300px; margin: 0 auto; padding: 40px 40px 60px; }
 
-    .hello { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+    .hello { display: flex; flex-wrap: wrap; gap: 16px 24px; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
     .hello h1 { margin: 0; }
     .status { display: grid; grid-template-columns: auto auto; gap: 16px 12px; align-items: center; justify-items: start; padding-top: 12px; }
     .pill { padding: 6px 10px; border-radius: var(--rua-radius-sm); background: var(--rua-green-200); color: var(--rua-green-700); }
@@ -68,13 +67,31 @@
     .ring { position: absolute; border-radius: 50%; border: 8px solid var(--rua-red-300); }
     .ring--a { width: 72px; height: 72px; right: 20px; top: 0; }
     .ring--b { width: 72px; height: 72px; right: 150px; bottom: -20px; }
+    .tile > span { min-width: 0; }
+
+    @media (max-width: 1100px) {
+      .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      /* Банер Helper звужуємо, щоб він не накривав підпис */
+      .banner { width: 34%; }
+      .wide:has(.banner) .txt { max-width: calc(66% - 60px); }
+    }
+    @media (max-width: 900px) {
+      .grid2 { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .page { padding: 24px 16px 40px; }
+      .hello h1 { font-size: 24px; line-height: 30px; }
+      .grid4 { gap: 12px; margin-bottom: 12px; }
+      .grid4:has(.small) { grid-template-columns: minmax(0, 1fr); }   /* малі плитки — в одну колонку */
+      .small { padding: 0 14px; }
+      .app { height: auto; gap: 16px; padding: 24px; }
+      .qr { flex: none; width: 104px; height: 104px; }
+    }
   </style>
 </head>
 <body>
-  <header class="top">
-    <img src="assets/logo-mark.png" alt="robota.ua">
-    <span class="rua-h4">robota.ua</span>
-  </header>
+  <header id="site-header"></header>
+  <script src="assets/header.js"></script>
 
   <main class="page">
     <section class="hello">
