@@ -16,7 +16,19 @@
     .back:hover { text-decoration: underline; }
     .content h1 { margin: 0 0 4px; }
     .content h2, .content h3 { margin: 0 0 12px; }
-    .sub { margin: 0 0 24px; color: var(--rua-text-secondary); }
+    .sub { margin: 0 0 16px; color: var(--rua-text-secondary); }
+
+    /* Вибір періоду: пігулка-дропдаун (assets/dropdown.js) і дві дати в межах поточного року */
+    .period { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .sel { position: relative; display: inline-flex; align-items: center; }
+    .sel .rua-icon { position: absolute; left: 12px; pointer-events: none; z-index: 1; }
+    .dates { display: inline-flex; align-items: center; gap: 8px; }
+    .date { font-family: var(--rua-font); color: var(--rua-text); background: var(--rua-bg); color-scheme: light;
+      border: 1px solid var(--rua-border); border-radius: var(--rua-radius-pill); padding: 7px 12px; cursor: pointer; }
+    .date:hover { border-color: var(--rua-black-400); }
+    .date:focus-visible { outline: none; border-color: var(--rua-text); box-shadow: 0 0 0 1px var(--rua-text); }
+    .nodata { margin: 8px 0 0; }
+    .delta.down { color: var(--rua-red-700); }
     .muted { color: var(--rua-text-secondary); }
     .block { margin-bottom: 32px; }
 
@@ -89,31 +101,51 @@
     <a class="back rua-t-secondary" href="./">
       <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Головна кабінету</a>
       <h1 class="rua-h1">Аналітика сторінки компанії</h1>
-      <p class="rua-t-secondary sub">Сторінка компанії · 3 листопада — 2 грудня · демонстраційні дані</p>
+      <p class="rua-t-secondary sub" id="sub">Сторінка компанії · демонстраційні дані</p>
+
+      <div class="period" role="group" aria-label="Період аналітики">
+        <label class="sel"><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <select id="preset" aria-label="Період" data-dd="pill">
+            <option value="7">Останні 7 днів</option>
+            <option value="30" selected>Останні 30 днів</option>
+            <option value="90">Останні 90 днів</option>
+            <option value="month">Цей місяць</option>
+            <option value="prev-month">Минулий місяць</option>
+            <option value="ytd">З початку року</option>
+            <option value="year">Увесь рік</option>
+            <option value="custom">Свій період</option>
+          </select></label>
+        <div class="dates">
+          <input type="date" id="from" class="date rua-t-secondary" aria-label="Початок періоду">
+          <span class="muted" aria-hidden="true">—</span>
+          <input type="date" id="to" class="date rua-t-secondary" aria-label="Кінець періоду">
+        </div>
+      </div>
 
       <section class="block" aria-labelledby="views-h">
         <h2 class="rua-h3" id="views-h">Перегляди сторінки компанії</h2>
         <div class="tiles">
           <div class="tile">
             <span class="rua-t-secondary">Усього переглядів</span>
-            <span class="rua-h1">12 480</span>
-            <span class="rua-t-secondary delta">↑ 18% порівняно з попередніми 30 днями</span>
+            <span class="rua-h1" id="t-views"></span>
+            <span class="rua-t-secondary" id="d-views"></span>
           </div>
           <div class="tile">
             <span class="rua-t-secondary">Унікальні шукачі</span>
-            <span class="rua-h1">8 215</span>
-            <span class="rua-t-secondary delta">↑ 12% порівняно з попередніми 30 днями</span>
+            <span class="rua-h1" id="t-uniq"></span>
+            <span class="rua-t-secondary" id="d-uniq"></span>
           </div>
           <div class="tile">
             <span class="rua-t-secondary">Середній час на сторінці</span>
-            <span class="rua-h1">1 хв 40 с</span>
-            <span class="rua-t-secondary muted">Без змін</span>
+            <span class="rua-h1" id="t-time"></span>
+            <span class="rua-t-secondary" id="d-time"></span>
           </div>
         </div>
         <div class="card">
-          <h3 class="rua-h4">Перегляди за днями</h3>
-          <div class="cols" id="daily" role="img" aria-label="Перегляди сторінки компанії за днями"></div>
-          <div class="axis rua-t-additional"><span>3 листопада</span><span>17 листопада</span><span>2 грудня</span></div>
+          <h3 class="rua-h4" id="chart-h">Перегляди за днями</h3>
+          <div class="cols" id="daily" role="img" aria-label="Перегляди сторінки компанії"></div>
+          <div class="axis rua-t-additional" id="axis"></div>
+          <p class="rua-t-additional muted nodata" id="nodata" hidden></p>
         </div>
       </section>
 
@@ -130,23 +162,23 @@
         <div class="funnel-wrap"><div class="tiles funnel">
           <div class="tile">
             <span class="rua-t-secondary">Переглянули сторінку</span>
-            <span class="rua-h1">8 215</span>
+            <span class="rua-h1" id="f-seen"></span>
             <span class="rua-t-secondary muted">унікальних шукачів</span>
           </div>
           <div class="tile">
             <span class="rua-t-secondary">Перейшли на вакансію</span>
-            <span class="rua-h1">3 940</span>
+            <span class="rua-h1" id="f-went"></span>
             <span class="rua-t-secondary muted">48% тих, хто переглянув сторінку</span>
           </div>
           <div class="tile">
             <span class="rua-t-secondary">Відгукнулися після переходу</span>
-            <span class="rua-h1">1 128</span>
+            <span class="rua-h1" id="f-applied"></span>
             <span class="rua-t-secondary muted">29% тих, хто перейшов</span>
           </div>
         </div></div>
         <div class="card">
           <h3 class="rua-h4">Переходи за вакансіями</h3>
-          <p class="rua-t-secondary muted note">Усього 5 320 переходів: один шукач міг відкрити кілька вакансій. Частка — від усіх переходів.</p>
+          <p class="rua-t-secondary muted note">Усього <span id="clicks-total"></span>: один шукач міг відкрити кілька вакансій. Частка — від усіх переходів.</p>
           <div class="hbars" id="vac-clicks"></div>
         </div>
       </section>
@@ -175,11 +207,43 @@
   </main>
   <div class="tip rua-t-secondary" id="tip" role="tooltip" hidden></div>
 
+  <script src="assets/dropdown.js"></script>
   <script>
-    // Демонстраційні дані
     const fmt = n => n.toLocaleString('uk-UA').replace(/ | /g, ' ');
-    const months = ['листопада', 'грудня'];
-    const daily = [310,355,380,402,365,250,228,390,420,455,438,410,290,262,430,468,492,475,446,320,296,470,505,520,498,470,350,318,512,540];
+    const $ = id => document.getElementById(id);
+
+    // Дати — цілі номери днів (UTC), щоб перехід на літній час не зсував дні
+    const DAY = 864e5;
+    const GEN = ['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+    const NOM = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+    const now = new Date();
+    const YEAR = now.getFullYear();
+    const TODAY = Date.UTC(YEAR, now.getMonth(), now.getDate()) / DAY;
+    const Y0 = Date.UTC(YEAR, 0, 1) / DAY, Y1 = Date.UTC(YEAR, 11, 31) / DAY;
+    const LAST = TODAY - 1;                                      // останній повний день із даними
+    const toDate = d => new Date(d * DAY);
+    const iso = d => toDate(d).toISOString().slice(0, 10);
+    const fromIso = s => Date.parse(s + 'T00:00:00Z') / DAY;
+    // §11: для поточного року — «дд місяць», для інших — з роком
+    const dm = d => { const t = toDate(d); return `${t.getUTCDate()} ${GEN[t.getUTCMonth()]}` + (t.getUTCFullYear() !== YEAR ? ' ' + t.getUTCFullYear() : ''); };
+    const range = (a, b) => a === b ? dm(a) : `${dm(a)} — ${dm(b)}`;
+    const clamp = (d, lo, hi) => Math.min(hi, Math.max(lo, d));
+
+    // Демонстраційні дані: стабільний «шум» на кожен день, менше переглядів у вихідні, повільне зростання
+    const rnd = n => { const x = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+    function day(d) {
+      if (d > LAST) return null;
+      const wd = toDate(d).getUTCDay();
+      const base = 180 + (d - 19000) * 0.12;
+      const views = Math.round(base * (wd === 0 ? 0.62 : wd === 6 ? 0.68 : 1) * (0.85 + rnd(d) * 0.3));
+      return { views, uniq: Math.round(views * (0.63 + rnd(d + 1e4) * 0.06)), secs: 85 + rnd(d + 2e4) * 30 };
+    }
+    function totals(a, b) {
+      let views = 0, uniq = 0, secs = 0, days = 0;
+      for (let d = a; d <= b; d++) { const v = day(d); if (!v) continue; views += v.views; uniq += v.uniq; secs += v.secs * v.views; days++; }
+      return { views, uniq, secs: views ? secs / views : 0, days };
+    }
+    const dur = s => { s = Math.round(s); const m = Math.floor(s / 60); return (m ? `${m} хв ` : '') + `${s % 60} с`; };
 
     const tip = document.getElementById('tip');
     function bindTip(el, text) {
@@ -192,19 +256,61 @@
       el.addEventListener('mouseleave', () => { tip.hidden = true; });
     }
 
-    const max = Math.max(...daily), cols = document.getElementById('daily');
-    daily.forEach((v, i) => {
-      const day = i < 28 ? (i + 3) + ' ' + months[0] : (i - 27) + ' ' + months[1];
-      const c = document.createElement('div'); c.className = 'c';
-      const bar = document.createElement('i');
-      bar.style.height = (v / max * 100) + '%';   // через CSSOM: inline-атрибути style може блокувати CSP
-      c.appendChild(bar);
-      bindTip(c, `${day}: ${fmt(v)} переглядів`);
-      cols.appendChild(c);
-    });
+    // Стовпчики: до 62 днів — за днями, до 26 тижнів — за тижнями, далі — за місяцями
+    function buckets(a, b) {
+      const n = b - a + 1, out = [];
+      const push = (s, e, label, tipLabel) => {
+        const t = totals(s, e);
+        out.push({ label, tip: tipLabel, views: t.views, empty: !t.days });
+      };
+      if (n <= 62) {
+        for (let d = a; d <= b; d++) push(d, d, dm(d), dm(d));
+        return { by: 'днями', out };
+      }
+      if (n <= 182) {
+        for (let s = a; s <= b; s += 7) { const e = Math.min(b, s + 6); push(s, e, dm(s), range(s, e)); }
+        return { by: 'тижнями', out };
+      }
+      for (let s = a; s <= b;) {
+        const t = toDate(s), e = Math.min(b, Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0) / DAY);
+        const whole = s === Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), 1) / DAY && e === Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0) / DAY;
+        push(s, e, NOM[t.getUTCMonth()].toLowerCase(), whole ? NOM[t.getUTCMonth()] : range(s, e));
+        s = e + 1;
+      }
+      return { by: 'місяцями', out };
+    }
+
+    function chart(a, b) {
+      const { by, out } = buckets(a, b), cols = $('daily');
+      const max = Math.max(1, ...out.map(o => o.views));
+      cols.innerHTML = '';
+      out.forEach(o => {
+        const c = document.createElement('div'); c.className = 'c';
+        const bar = document.createElement('i');
+        bar.style.height = (o.views / max * 100) + '%';   // через CSSOM: inline-атрибути style може блокувати CSP
+        c.appendChild(bar);
+        bindTip(c, o.empty ? `${o.tip}: даних ще немає` : `${o.tip}: ${fmt(o.views)} переглядів`);
+        cols.appendChild(c);
+      });
+      $('chart-h').textContent = `Перегляди за ${by}`;
+      cols.setAttribute('aria-label', `Перегляди сторінки компанії за ${by}, ${range(a, b)}`);
+      const mid = out[Math.floor((out.length - 1) / 2)];
+      $('axis').innerHTML = '';
+      (out.length > 2 ? [out[0], mid, out.at(-1)] : out).forEach(o => $('axis').appendChild(Object.assign(document.createElement('span'), { textContent: o.label })));
+    }
+
+    function delta(id, cur, prev) {
+      const el = $(id);
+      if (!cur || !prev) { el.textContent = cur ? 'Немає даних для порівняння' : 'Немає даних за цей період'; el.className = 'rua-t-secondary muted'; return; }
+      const p = Math.round((cur - prev) / prev * 100);
+      if (!p) { el.textContent = 'Без змін'; el.className = 'rua-t-secondary muted'; return; }
+      el.textContent = `${p > 0 ? '↑' : '↓'} ${Math.abs(p)}% порівняно з попереднім періодом`;
+      el.className = 'rua-t-secondary delta' + (p < 0 ? ' down' : '');
+    }
 
     function hbars(id, rows, { total, unit, of = 'шукачів' } = {}) {
-      const el = document.getElementById(id), top = Math.max(...rows.map(r => r[1]));
+      const el = document.getElementById(id), top = Math.max(1, ...rows.map(r => r[1]));
+      el.innerHTML = '';
       if (unit === '%') el.classList.add('pct');
       rows.forEach(([label, v]) => {
         const share = total ? Math.round(v / total * 100) : v;
@@ -220,22 +326,70 @@
       });
     }
 
-    hbars('interactions', [
+    // Блоки нижче — частки від унікальних шукачів за 30 днів (8 215); на інший період масштабуємо пропорційно
+    const BASE_UNIQ = 8215;
+    const INTERACTIONS = [
       ['Переглянули вакансії компанії', 3940],
       ['Відгукнулися на вакансію', 1128],
-      ['Прочитали відгуки про компанію', 920],
-      ['Підписалися на компанію', 612],
       ['Перейшли на сайт компанії', 486],
       ['Переглянули контакти', 354],
-    ], { total: 8215 });
-    // Переходи на вакансії саме зі сторінки компанії; сума = 5 320
-    hbars('vac-clicks', [
-      ['Пекар', 1860],
-      ['Продавець-касир', 1420],
-      ['Кондитер', 980],
-      ['Водій-експедитор', 610],
-      ['Прибиральник', 450],
-    ], { total: 5320, of: 'переходів' });
+    ];
+    // Переходи на вакансії саме зі сторінки компанії
+    const CLICKS = [['Пекар', 1860], ['Продавець-касир', 1420], ['Кондитер', 980], ['Водій-експедитор', 610], ['Прибиральник', 450]];
+    const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
+
+    function render(a, b) {
+      // Порівнюємо з таким самим числом днів перед початком; майбутні дні без даних не рахуємо
+      const len = Math.min(b, LAST) - a + 1;
+      const cur = totals(a, b), prev = len > 0 ? totals(a - len, a - 1) : totals(0, -1);
+      $('sub').textContent = `Сторінка компанії · ${range(a, b)} · демонстраційні дані`;
+      $('t-views').textContent = cur.days ? fmt(cur.views) : '—';
+      $('t-uniq').textContent = cur.days ? fmt(cur.uniq) : '—';
+      $('t-time').textContent = cur.days ? dur(cur.secs) : '—';
+      delta('d-views', cur.views, prev.views);
+      delta('d-uniq', cur.uniq, prev.uniq);
+      delta('d-time', Math.round(cur.secs), Math.round(prev.secs));
+      chart(a, b);
+      const nd = $('nodata');
+      nd.hidden = b <= LAST;
+      nd.textContent = LAST < a ? 'За цей період даних ще немає.' : `Дані є до ${dm(LAST)} включно.`;
+
+      const k = cur.uniq / BASE_UNIQ, sc = rows => rows.map(([l, v]) => [l, Math.round(v * k)]);
+      const inter = sc(INTERACTIONS), clicks = sc(CLICKS), clicksSum = clicks.reduce((s, r) => s + r[1], 0);
+      hbars('interactions', inter, { total: cur.uniq || 1 });
+      hbars('vac-clicks', clicks, { total: clicksSum || 1, of: 'переходів' });
+      $('f-seen').textContent = fmt(cur.uniq);
+      $('f-went').textContent = fmt(inter[0][1]);
+      $('f-applied').textContent = fmt(inter[1][1]);
+      $('clicks-total').textContent = `${fmt(clicksSum)} ${plural(clicksSum, 'перехід', 'переходи', 'переходів')}`;
+    }
+
+    // Період: пресети й дати в межах поточного року (1 січня — 31 грудня)
+    const preset = $('preset'), from = $('from'), to = $('to');
+    [from, to].forEach(el => { el.min = iso(Y0); el.max = iso(Y1); });
+    function presetRange(v) {
+      const end = clamp(LAST, Y0, Y1), t = toDate(TODAY);
+      if (/^\d+$/.test(v)) return [clamp(end - +v + 1, Y0, Y1), end];
+      if (v === 'month') return [Date.UTC(YEAR, t.getUTCMonth(), 1) / DAY, Date.UTC(YEAR, t.getUTCMonth() + 1, 0) / DAY];
+      if (v === 'prev-month') return [clamp(Date.UTC(YEAR, t.getUTCMonth() - 1, 1) / DAY, Y0, Y1), clamp(Date.UTC(YEAR, t.getUTCMonth(), 0) / DAY, Y0, Y1)];
+      if (v === 'ytd') return [Y0, end];
+      if (v === 'year') return [Y0, Y1];
+      return null;
+    }
+    function apply(a, b) { from.value = iso(a); to.value = iso(b); render(a, b); }
+    preset.addEventListener('change', () => { const r = presetRange(preset.value); if (r) apply(...r); else from.focus(); });
+    function onDate(e) {
+      if (!from.value || !to.value) return;
+      let a = clamp(fromIso(from.value), Y0, Y1), b = clamp(fromIso(to.value), Y0, Y1);
+      if (a > b) { if (e.target === from) b = a; else a = b; }       // не даємо кінцю бути раніше за початок
+      preset.value = Object.keys({ 7: 0, 30: 0, 90: 0, month: 0, 'prev-month': 0, ytd: 0, year: 0 })
+        .find(v => { const r = presetRange(v); return r && r[0] === a && r[1] === b; }) || 'custom';
+      apply(a, b);
+    }
+    from.addEventListener('change', onDate);
+    to.addEventListener('change', onDate);
+    apply(...presetRange(preset.value));
+
     hbars('age', [['18–24', 19], ['25–34', 36], ['35–44', 26], ['45–54', 13], ['55 і більше', 6]], { unit: '%' });
     hbars('edu', [['Вища', 54], ['Середня спеціальна', 22], ['Незакінчена вища', 14], ['Середня', 10]], { unit: '%' });
     hbars('exp', [['Без досвіду', 12], ['До 1 року', 15], ['1–3 роки', 28], ['3–5 років', 21], ['Понад 5 років', 24]], { unit: '%' });
