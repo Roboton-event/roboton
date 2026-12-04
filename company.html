@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>roboton — сторінка компанії</title>
+  <link rel="stylesheet" href="assets/santa-tokens.css">
+  <!--
+    Публічна сторінка компанії — за будовою як на robota.ua (dev.robota.ua/company8396910).
+    Дані приходять з «Інформації про компанію» (sidebar.html#profile) через localStorage;
+    якщо їх немає — демо-дані «Колосок». Порожні блоки не показуємо, як і на сайті.
+    Відступи й розміри — припущення (§12); радіуси 5/20px — [prod].
+  -->
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--rua-bg); color: var(--rua-text); font-family: var(--rua-font); }
+    .rua-icon { flex-shrink: 0; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    a { color: inherit; }
+
+    .top { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 20px; border-bottom: 1px solid var(--rua-border); }
+    .top img { width: 32px; height: 32px; }
+
+    /* Обкладинка: фото користувача або візерунок у крапку, як на сайті */
+    .cover { position: relative; height: 200px; overflow: hidden;
+      background: var(--rua-black-100) radial-gradient(circle, var(--rua-black-300) 2px, transparent 2.5px) 0 0 / 36px 36px; }
+    .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover.has-img::after { content: ""; position: absolute; inset: 0; background: var(--rua-black-800); opacity: .35; }
+    .cover p { position: absolute; z-index: 1; left: 50%; translate: -50% 0; bottom: 64px; width: min(1200px, 100%); padding: 0 40px;
+      margin: 0; color: var(--rua-text-inverse); }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px 64px; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 32px; }
+    .main { min-width: 0; max-width: 760px; }
+    .logo { width: 160px; height: 100px; margin-top: -50px; position: relative; z-index: 1; background: var(--rua-bg);
+      border: 1px solid var(--rua-border); border-radius: var(--rua-radius-lg); overflow: hidden; display: grid; place-items: center;
+      font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); font-size: 48px; color: var(--rua-primary); }
+    .logo img, .vac .mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+
+    h1 { margin: 24px 0 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .cups { display: inline-flex; gap: 2px; color: var(--rua-yellow-600); }
+    .cups .rua-icon { width: 20px; height: 20px; }
+    .short { margin: 0 0 8px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 12px; padding: 0; list-style: none; }
+    .meta li { display: inline-flex; gap: 8px; align-items: center; }
+    .site { display: inline-flex; gap: 8px; align-items: center; color: var(--rua-red-700); text-decoration: none; }
+    .site:hover { text-decoration: underline; }
+
+    section { margin-top: 32px; }
+    section h2 { margin: 0 0 12px; }
+    .benefits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; }
+    .benefits li, .awards li, .contacts li { display: flex; gap: 10px; align-items: flex-start; }
+    .awards, .contacts { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .awards .rua-icon { color: var(--rua-yellow-600); }
+    .awards small { display: block; color: var(--rua-text-secondary); }
+    .about p { margin: 0 0 12px; white-space: pre-line; }
+    .photos { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+    .photos img { width: 136px; height: 92px; object-fit: cover; border-radius: var(--rua-radius-lg); display: block; }
+    .contacts a { color: var(--rua-red-700); }
+
+    /* Вакансії */
+    .vac-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+    .vac-head h2 { margin: 0; }
+    .filters { display: flex; gap: 12px; flex-wrap: wrap; }
+    .sel { position: relative; display: inline-flex; align-items: center; }
+    .sel .rua-icon { position: absolute; left: 12px; pointer-events: none; z-index: 1; }
+    .sel select { font-family: var(--rua-font); font-size: 14px; line-height: 20px; color: var(--rua-text); background: var(--rua-bg);
+      border: 1px solid var(--rua-border); border-radius: var(--rua-radius-pill); padding: 8px 12px 8px 40px; cursor: pointer; }
+    .vacs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .vac { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 4px 16px; padding: 16px 20px; border: 1px solid var(--rua-border);
+      border-radius: var(--rua-radius-lg); box-shadow: 0 2px 8px color-mix(in srgb, var(--rua-black-800) 6%, transparent); }
+    .vac h3 { margin: 0; }
+    .vac p { margin: 0; }
+    .vac .co { display: flex; gap: 12px; flex-wrap: wrap; color: var(--rua-text-secondary); }
+    .vac .mini { position: relative; grid-row: 1 / span 3; grid-column: 2; width: 72px; height: 48px; border-radius: var(--rua-radius-sm); overflow: hidden;
+      display: grid; place-items: center; font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); font-size: 24px; color: var(--rua-primary); }
+    .vac .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .hot { justify-self: start; padding: 2px 8px; border-radius: var(--rua-radius-sm); background: var(--rua-yellow-200); color: var(--rua-yellow-800); }
+    .apply { display: inline-flex; gap: 6px; align-items: center; background: none; border: 0; padding: 4px 0; cursor: pointer;
+      font-family: var(--rua-font-bold); font-weight: var(--rua-weight-bold); font-size: 14px; line-height: 20px; color: var(--rua-red-700); }
+    .apply:hover { text-decoration: underline; }
+    .apply[disabled] { color: var(--rua-green-700); cursor: default; text-decoration: none; }
+    .apply:focus-visible, .site:focus-visible { outline: 2px solid var(--rua-primary); outline-offset: 2px; border-radius: var(--rua-radius-sm); }
+    .empty, .muted { color: var(--rua-text-secondary); }
+
+    /* Підписка — картка на сірому (§7) */
+    .aside { padding-top: 32px; }
+    .sub { position: sticky; top: 24px; background: var(--rua-bg-subtle); border-radius: var(--rua-radius-lg); padding: 24px; }
+    .sub h2 { margin: 0 0 16px; }
+    .sub .filters { margin-bottom: 12px; }
+    .sub .sel select { background: transparent; border-color: transparent; padding-right: 4px; }
+    .email { position: relative; display: block; margin-bottom: 12px; }
+    .email .rua-icon { position: absolute; left: 14px; top: 50%; translate: 0 -50%; pointer-events: none; }
+    .email input { width: 100%; font-family: var(--rua-font); font-size: 16px; line-height: 20px; border: 1px solid var(--rua-black-500);
+      border-radius: var(--rua-radius-pill); padding: 10px 16px 10px 44px; background: var(--rua-bg); color: var(--rua-text); }
+    .email input[aria-invalid="true"] { border-color: var(--rua-danger); }
+    .sub .rua-btn { width: 100%; display: inline-flex; justify-content: center; gap: 8px; align-items: center; }
+    .sub-msg { margin: 12px 0 0; }
+    .sub-msg.err { color: var(--rua-red-700); }
+    .sub-msg.ok { color: var(--rua-green-700); }
+
+    @media (max-width: 960px) {
+      .wrap { grid-template-columns: 1fr; padding: 0 16px 48px; }
+      .aside { padding-top: 0; order: -1; }
+      .cover p { padding: 0 16px; }
+      .benefits { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <img src="assets/logo-mark.png" alt="robota.ua">
+    <span class="rua-h4">robota.ua</span>
+  </header>
+
+  <div class="cover" id="cover"><p class="rua-promo-h1" id="slogan" hidden></p></div>
+
+  <div class="wrap">
+    <main class="main">
+      <div class="logo" id="logo"></div>
+      <h1 class="rua-h1"><span id="name"></span><span class="cups" id="cups"></span></h1>
+      <p class="short rua-t-regular" id="short" hidden></p>
+      <ul class="meta rua-t-secondary" id="meta"></ul>
+      <a class="site rua-t-regular" id="site" target="_blank" rel="noopener" hidden>
+        <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg>
+        Сайт компанії</a>
+
+      <section id="s-benefits" hidden><h2 class="rua-h3">Переваги роботи в компанії</h2><ul class="benefits rua-t-regular" id="benefits"></ul></section>
+      <section id="s-awards" hidden><h2 class="rua-h3">Винагороди та відзнаки</h2><ul class="awards rua-t-regular" id="awards"></ul></section>
+      <section class="about" id="s-about" hidden><div class="rua-t-regular" id="about"></div><div class="photos" id="photos"></div></section>
+      <section id="s-contacts" hidden><h2 class="rua-h3">Контакти</h2><ul class="contacts rua-t-regular" id="contacts"></ul></section>
+
+      <section>
+        <div class="vac-head">
+          <h2 class="rua-h2" id="vac-count"></h2>
+          <div class="filters">
+            <label class="sel"><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+              <select id="f-cat" aria-label="Рубрика" data-dd="pill"><option value="">Усі рубрики</option></select></label>
+            <label class="sel"><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <select id="f-city" aria-label="Місто" data-dd="pill"><option value="">Усі міста</option></select></label>
+          </div>
+        </div>
+        <ul class="vacs" id="vacs"></ul>
+        <p class="empty rua-t-regular" id="vac-empty" hidden>За цими фільтрами вакансій немає.</p>
+      </section>
+    </main>
+
+    <aside class="aside">
+      <form class="sub" id="sub" novalidate>
+        <h2 class="rua-h3" id="sub-h"></h2>
+        <div class="filters">
+          <label class="sel"><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <select aria-label="Регіон" data-dd="pill bare"><option>Вся Україна</option><option>Київ</option><option>Бровари</option></select></label>
+          <label class="sel"><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            <select aria-label="Рубрика" id="sub-cat" data-dd="pill bare"><option>Усі рубрики</option></select></label>
+        </div>
+        <label class="email"><svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+          <input type="email" id="sub-email" placeholder="Email" aria-label="Email" autocomplete="email"></label>
+        <button class="rua-btn rua-btn--primary" type="submit">
+          <svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/></svg>
+          Підписатись на вакансії</button>
+        <p class="sub-msg rua-t-secondary" id="sub-msg" role="status"></p>
+      </form>
+    </aside>
+  </div>
+
+  <script src="assets/benefit-icons.js"></script>
+  <script src="assets/dropdown.js"></script>
+  <script>
+    const svg = p => `<svg class="rua-icon" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const $ = id => document.getElementById(id);
+    const AWARD = '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>';
+
+    // Демо-дані — ті самі, що стоять у формі «Інформація про компанію» за замовчуванням
+    const DEMO = {
+      name: 'Колосок', industry: 'Харчова промисловість', region: 'Київ', size: 'від 201 до 500', year: '2009',
+      site: 'https://kolosok.ua/', about: '«Колосок» — мережа пекарень у Києві. Щодня печемо хліб і випічку за власними рецептами.',
+      short: 'Мережа з 18 пекарень у Києві', slogan: '', cover: '', logo: '', benefits: [], awards: [], photos: [],
+      telegram: '', viber: '+380 44 123 45 67', socials: {},
+    };
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(window.COMPANY_KEY)); } catch {}
+    const d = Object.assign({}, DEMO, saved || {});
+    document.title = `roboton — ${d.name || 'сторінка компанії'}`;
+
+    // Картинка з іншої вкладки (blob:) живе, поки та вкладка відкрита; не завантажилась — прибираємо
+    const img = (src, alt, onFail) => {
+      const im = new Image(); im.alt = alt; im.src = src;
+      im.addEventListener('error', () => { im.remove(); onFail && onFail(); });
+      return im;
+    };
+    const initial = (d.name.trim()[0] || '?').toUpperCase();
+
+    // Обкладинка й слоган
+    if (d.cover) { $('cover').classList.add('has-img'); $('cover').prepend(img(d.cover, '', () => $('cover').classList.remove('has-img'))); }
+    if (d.slogan) { $('slogan').textContent = d.slogan; $('slogan').hidden = false; if (!d.cover) $('slogan').style.color = 'var(--rua-text)'; }
+
+    // Логотип: завантажений або перша літера назви
+    const setInitial = () => { $('logo').textContent = initial; };
+    if (d.logo) $('logo').append(img(d.logo, `Логотип ${d.name}`, setInitial)); else setInitial();
+
+    $('name').textContent = d.name;
+    $('cups').innerHTML = d.awards.slice(0, 3).map(() => svg(AWARD)).join('');
+    $('cups').setAttribute('aria-label', d.awards.length ? `Відзнак: ${d.awards.length}` : '');
+    if (d.short) { $('short').textContent = d.short; $('short').hidden = false; }
+    $('meta').innerHTML = [
+      d.size && [`${d.size} співробітників`, '<circle cx="8.5" cy="8" r="3.5"/><path d="M2 20c0-3.5 2.7-5.5 6.5-5.5S15 16.5 15 20"/><path d="M15.5 4.7A3.5 3.5 0 0 1 16 11.6M17 14.6c2.8.4 5 2.2 5 5.4"/>'],
+      d.year && [`з ${d.year} року на ринку`, '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
+      d.industry && [d.industry, '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>'],
+    ].filter(Boolean).map(([t, p]) => `<li>${svg(p)}${esc(t)}</li>`).join('');
+    if (/^https?:\/\//i.test(d.site)) { $('site').href = d.site; $('site').hidden = false; }
+
+    if (d.benefits.length) {
+      $('benefits').innerHTML = d.benefits.map(t => `<li>${svg(window.benefitIcon(t))}<span>${esc(t)}</span></li>`).join('');
+      $('s-benefits').hidden = false;
+    }
+    if (d.awards.length) {
+      $('awards').innerHTML = d.awards.map(a => `<li>${svg(AWARD)}<span>${esc(a.title)}${a.year ? `, ${esc(a.year)}` : ''}${a.desc ? `<small class="rua-t-secondary">${esc(a.desc)}</small>` : ''}</span></li>`).join('');
+      $('s-awards').hidden = false;
+    }
+    if (d.about || d.photos.length) {
+      $('about').innerHTML = d.about.split(/\n+/).filter(Boolean).map(t => `<p>${esc(t)}</p>`).join('');
+      d.photos.slice(0, 10).forEach((src, i) => $('photos').append(img(src, `${d.name} — фото роботодавця ${i + 1}`)));
+      $('s-about').hidden = false;
+    }
+    const link = (url, label) => /^https?:\/\//i.test(url) ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>` : `${esc(label)}: ${esc(url)}`;
+    const contacts = [
+      d.telegram && `<li>${svg('<path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/><path d="m9 13 8-6"/>')}<span>Telegram: ${esc(d.telegram)}</span></li>`,
+      d.viber && `<li>${svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>')}<span>Viber: ${esc(d.viber)}</span></li>`,
+      ...Object.entries(d.socials).filter(([, v]) => v).map(([k, v]) => `<li>${svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>')}<span>${link(v, k)}</span></li>`),
+    ].filter(Boolean);
+    if (contacts.length) { $('contacts').innerHTML = contacts.join(''); $('s-contacts').hidden = false; }
+
+    // Вакансії — демо, як в інших макетах «Колоска»
+    const VACS = [
+      ['Пекар', '24 000 грн', 'Київ', 'Виробництво', 'сьогодні', true],
+      ['Продавець-касир', '20 000 грн', 'Київ', 'Продажі', 'сьогодні'],
+      ['Кондитер', '26 000 грн', 'Київ', 'Виробництво', 'вчора'],
+      ['Пекар нічної зміни', '28 000 грн', 'Київ', 'Виробництво', '2 дні тому'],
+      ['Водій-експедитор категорії B', '25 000 — 30 000 грн', 'Київ', 'Логістика', '3 дні тому'],
+      ['Тістоміс', '22 000 грн', 'Бровари', 'Виробництво', '4 дні тому'],
+      ['Адміністратор пекарні', '27 000 грн', 'Київ', 'Продажі', '5 днів тому'],
+      ['Технолог хлібопекарського виробництва', '35 000 грн', 'Київ', 'Виробництво', '1 тиждень тому'],
+      ['Комірник', '21 000 грн', 'Бровари', 'Логістика', '1 тиждень тому'],
+      ['Бариста', '18 000 грн + чайові', 'Київ', 'Продажі', '2 тижні тому'],
+      ['Прибиральник виробничих приміщень', '16 000 грн', 'Бровари', 'Обслуговування', '2 тижні тому'],
+      ['Менеджер із закупівель', '32 000 — 40 000 грн', 'Київ', 'Офіс', '1 місяць тому'],
+    ];
+    const uniq = i => [...new Set(VACS.map(v => v[i]))];
+    uniq(3).forEach(c => { $('f-cat').add(new Option(c)); $('sub-cat').add(new Option(c)); });
+    uniq(2).forEach(c => $('f-city').add(new Option(c)));
+    const plural = n => n % 10 === 1 && n % 100 !== 11 ? 'вакансія' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'вакансії' : 'вакансій';
+    const miniLogo = () => d.logo ? `<span class="mini"><img src="${esc(d.logo)}" alt=""></span>` : `<span class="mini" aria-hidden="true">${esc(initial)}</span>`;
+    function renderVacs() {
+      const cat = $('f-cat').value, city = $('f-city').value;
+      const list = VACS.filter(v => (!cat || v[3] === cat) && (!city || v[2] === city));
+      $('vac-count').textContent = `${list.length} ${plural(list.length)}`;
+      $('vacs').innerHTML = list.map(([t, pay, c, , when, hot]) => `<li class="vac">
+          ${hot ? '<span class="hot rua-t-additional">Гаряча</span>' : ''}
+          <h3 class="rua-h4">${esc(t)}</h3>
+          <p class="rua-t-regular">${esc(pay)}</p>
+          <p class="co rua-t-secondary"><span>${esc(d.name)}</span><span>${esc(c)}</span></p>
+          ${miniLogo()}
+          <div class="foot"><button class="apply" type="button">${svg('<path d="m5 12 4.5 4.5L19 7"/>')}Відгукнутись</button>
+            <span class="rua-t-additional muted">${esc(when)}</span></div></li>`).join('');
+      $('vacs').querySelectorAll('.mini img').forEach(im => im.addEventListener('error', () => { im.parentElement.textContent = initial; }));
+      $('vac-empty').hidden = list.length > 0;
+    }
+    $('f-cat').addEventListener('change', renderVacs);
+    $('f-city').addEventListener('change', renderVacs);
+    $('vacs').addEventListener('click', e => {
+      const b = e.target.closest('.apply'); if (!b) return;
+      b.disabled = true; b.lastChild.textContent = 'Ви відгукнулися';
+    });
+    renderVacs();
+
+    // Підписка на вакансії (демо: нікуди не надсилає)
+    $('sub-h').textContent = `Отримуйте нові вакансії «${d.name}»!`;
+    $('sub').addEventListener('submit', e => {
+      e.preventDefault();
+      const em = $('sub-email'), msg = $('sub-msg'), ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim());
+      em.setAttribute('aria-invalid', String(!ok));
+      msg.className = 'sub-msg rua-t-secondary ' + (ok ? 'ok' : 'err');
+      msg.textContent = ok ? `Готово! Нові вакансії надходитимуть на ${em.value.trim()} (демо).` : 'Вкажіть email, наприклад name@example.com.';
+      if (!ok) em.focus();
+    });
+  </script>
+</body>
+</html>
